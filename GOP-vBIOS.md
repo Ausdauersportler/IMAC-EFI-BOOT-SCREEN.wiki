@@ -1,0 +1,1 @@
+This sections is describes what you find in general on a PC Laptop MXM card and what tools are needed to make the vBIOS iMac compatible.
