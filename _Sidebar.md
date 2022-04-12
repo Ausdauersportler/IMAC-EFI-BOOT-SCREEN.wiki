@@ -1,8 +1,8 @@
-** Wiki **
+# Wiki
 
 * [Home](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki) 
 
-** Getting started **
+# Getting started
 
 * [Overview](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/Overview) 
 * [GOP BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/GOP) 
