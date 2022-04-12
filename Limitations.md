@@ -1,1 +1,7 @@
-Short compilation of current limitations and problems to be solved ...
+This method is limited to graphics cards used in Apple systems because it reuses not only drivers on macOS level but also EFI programmes found within the firmware. One can get those firmware parts from updates included in macOS updates or by dumping the firmware from more recent Mac systems. Unfortunateley these three parts need more space than the GOP driver found in most modern AMD vBIOS versions.
+
+Some Apple systems use different AMD GPU versions (like the MacPro6,1 uses AMD Tahiti), but there are no Tahiti based AMD MXM modules available (AFAIK).
+
+The usable address space for all AMD vBIOS modifications is limited (to my knowledge) to the first 128k when to be used in the iMacs listed above. So we were not able to simply replace the GOP with the EFI parts. We had to cut out unused parts from the vBIOS, which is the VGA driver. So we sacreficed Windows accerelated mode in order to gain an EFI boot picker for macOS only systems. You can still use windows in VESA mode for most applications using this vBIOS versions including the tools listed below.
+
+Currently we are no able to change the output channel of the EFI boot picker. Some versions offer an invisble boot picker (on the main internal LCD, but the backlight will not be switched on), some only on an external display connected via display port and a few on the internal main LCD. All these vBIOS versions either need a miniDisplay emulator plug or an external display connected on boot. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler.
