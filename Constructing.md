@@ -3,6 +3,7 @@ We will step by step construct an EFI BIOS for the W5170M card. This is an AMD V
 * get the EG2, EDIDParser, and CoreEG2 parts from an suitable Apple Mac (efi module)
 
 Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY (which will occur within the particular module several times, and hopefully only in a single module). Another indicator is the size of approximately 185344 bytes. Some firmware files contain several graphics modules because the corresponding Apple models were offered (BTO) with different graphics options, like the iMac 2014 and 2015 models.
+
 Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the file into the hex editor Hexfiend.
 
 Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`.
