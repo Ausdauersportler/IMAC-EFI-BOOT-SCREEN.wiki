@@ -8,14 +8,19 @@ Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY 
 
 Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the file into the hex editor Hexfiend.
 
-Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more fits with `Ramen` if your search, replaces all strings starting with `ATY,Ramen` to `ATY,AMDFB`. In this case it will be a single other one. 
+Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more where the original Apple frame buffer name `Ramen` is used, search it and replace all strings starting with `ATY,Ramen` to `ATY,AMDFB`. In this particular case it will be only a single other one. Save and rename the file to M370.efi after making al changes.
 
 ![Changing the frame buffer name](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/Ramen.png)
 
 The list of supported device IDs of this software are right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change bytes. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly.
 
+Since the EDIDParser and CoreEG2 can be re-used in all EFI BIOS I will simply add the files to the repository instead of describing the extraction in detail. It follows the same scheme as just described from the same source file.
+
 * compress the efi module into an compatible EG2 BIOS
+
 * replaces the GOP with the newly created EG2 part
+
 * either add the EDIDParser and CoreEG2 to OpenCore drivers section or the iMac firmware, in the latter case you the the EFI boot picker functionality on boot by pressing alt/option
+
 * coming around the 128k (0x20000) size limitation
 
