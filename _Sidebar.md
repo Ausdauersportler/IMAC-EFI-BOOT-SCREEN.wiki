@@ -6,13 +6,13 @@
 
 * [Overview](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Overview) 
 
-## The fundamentals
+## The Fundamentals
 
 * [GOP BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GOP) 
 * [EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EFI) 
 * [OpenCore](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/OpenCore) 
 
-## Creating an EFI vBIOS from dusk till dawn (W5170M)
+## Constructing an EFI vBIOS (W5170M)
 * [OpenCore](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Process) 
 
 ## Limitations
