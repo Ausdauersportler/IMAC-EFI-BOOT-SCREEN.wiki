@@ -8,9 +8,11 @@ Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY 
 
 Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the file into the hex editor Hexfiend.
 
-Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`.
+Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more fits with `Ramen` if your search, replaces all strings starting with `ATY,Ramen` to `ATY,AMDFB`. In this case it will be a single other one. 
 
-The list of supported device IDs of this software are right behind the spot you just found, it is `20682168 25682768 23682B68`, here we have to honor the endian and change bytes. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly.
+![Changing the frame buffer name](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/Ramen.png)
+
+The list of supported device IDs of this software are right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change bytes. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly.
 
 * compress the efi module into an compatible EG2 BIOS
 * replaces the GOP with the newly created EG2 part
