@@ -1,0 +1,1 @@
+Short flight trough OpenCore and how it can help during development..
