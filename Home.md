@@ -1,1 +1,3 @@
-Welcome to the IMAC-EFI-BOOT-SCREEN wiki!
+# Welcome to the IMAC-EFI-BOOT-SCREEN wiki!
+
+More to come soon ...
