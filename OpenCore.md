@@ -1,1 +1,1 @@
-Short flight trough OpenCore and how it can help during development..
+Short flight over OpenCore and how it can help during development..
