@@ -2,7 +2,7 @@
 
 ## Motivation
 
-The EFI boot picker is Apples way to select the boot device on power on. There is not (visible) PC BIOS which one could access to rearrange both order if something fails on the standard boot drive. The complex thing with iMacs compared to MacPro5,1 systems: You have to open an iMac to disconnect or attach internal drives. Trust me, If I think about opening one of my iMacs again a get a cold shower on may back, it is a real pain.
+The EFI boot picker is Apples way to select the boot device on power on. There is no (visible) PC BIOS which one could access to rearrange the boot order if something fails on the standard boot drive. The complex thing with iMacs compared to MacPro5,1 systems: You have to open an iMac to disconnect or attach internal drives. Trust me, if I think about opening one of my iMacs again a get a cold shower on may back, it is a real pain.
 
 OpenCore and the rise of the [OpenCore Legacy Patcher](https://dortania.github.io/OpenCore-Legacy-Patcher/) would make it superfluous to have an EFI boot picker. OpenCore provides it's own version which works reliable. Unfortunately it depends on a piece of software residing within the EFI partition of one of the internal or external disks. When replacing, updating, editing the config in the worst case one can end up in a situation where booting fails. 
 
