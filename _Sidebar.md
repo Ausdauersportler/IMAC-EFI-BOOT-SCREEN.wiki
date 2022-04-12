@@ -13,7 +13,7 @@
 * [OpenCore](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/OpenCore) 
 
 ## Constructing an EFI vBIOS (W5170M)
-* [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Process) 
+* [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Constructing) 
 
 ## Limitations
 * [Limitations](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Limitations) 
