@@ -34,6 +34,36 @@ Now save the modified file with name [W5170M-EG2.rom](https://github.com/Ausdaue
 
 ### Add the EDIDParser and CoreEG2 to OpenCore drivers section or the iMac firmware, in the latter case you the the EFI boot picker functionality on boot by pressing alt/option
 
+There are two ways to test our newly created BIOS. 
+
+1. You can either add the EFI modules to the driver section of your OpenCore config.plist as shown here:
+
+`                <key>Drivers</key>`
+                `<array>`
+                        `<dict>`
+                                `<key>Arguments</key>`
+                                `<string></string>`
+                                `<key>Enabled</key>`
+                                `<true/>`
+                                `<key>Path</key>`
+                                `<string>CoreEG2_x64.efi</string>`
+                        `</dict>`
+                        `<dict>`
+                                `<key>Arguments</key>`
+                                `<string></string>`
+                                `<key>Comment</key>`
+                                `<string></string>`
+                                `<key>Enabled</key>`
+                                `<true/>`
+                                `<key>Path</key>`
+                                `<string>EDIDParser_x64.efi</string>`
+                        `</dict>`
+                `</array>`
+
+On boot you will no be able to force the EFI Boot Screen since both modules are clearly loaded late through OpenCore long after the first disk access. But you can check the functionality, the Apple system_profiler should report an EFI BIOS loaded.
+
+2. The other method give you the full functionality, but comes at the cost of great work and a firmware modification. As I wrote before the adoption rate is low, but it works great!
+
 For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
 
 1. First update the firmware of your iMac to the [known latest version](https://eclecticlight.co/2018/10/31/which-efi-firmware-should-your-mac-be-using-version-3/). This version 3 of an ongoing series of posts contain the latest versions for the Apple systems we can modify. Apple stopped with updates when High Sierra went out of software support. So you can update your iMac by installing High Sierra on an internal disk an apply all available update, possibly the last security update will do the job. 
