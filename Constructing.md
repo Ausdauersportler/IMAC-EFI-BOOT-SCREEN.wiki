@@ -1,6 +1,6 @@
 We will step by step construct an EFI BIOS for the W5170M card. This is an AMD Venus GPU and the only Apple Mac which has used this type of GPU is the Apple [MacBookPro 15" Mid 2015](https://support.apple.com/kb/SP719). You need to get a recent firmware update or you may fetch the firmware from such a system using the app [RomTool](http://dosdude1.com/apps/ROMTool.zip). 
 
-## Get the EG2, EDIDParser, and CoreEG2 parts from an suitable Apple Mac (efi module)
+### Get the EG2, EDIDParser, and CoreEG2 parts from an suitable Apple Mac (efi module)
 
 Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY (which will occur within the particular module several times, and hopefully only in a single module). Another indicator is the size of approximately 185344 bytes. Some firmware files contain several graphics modules because the corresponding Apple models were offered (BTO) with different graphics options, like the iMac 2014 and 2015 models.
 
@@ -16,7 +16,7 @@ The list of supported device IDs of this software are right behind the spot you 
 
 Since the EDIDParser and CoreEG2 can be re-used in all EFI BIOS I will simply add the files to the repository instead of describing the extraction in detail. It follows the same scheme as just described from the same source file.
 
-## Compress the EFI module into a compatible EG2 BIOS
+### Compress the EFI module into a compatible EG2 BIOS
 
 The GOP part is a compressed version of a similar EFI module, we want to replace the GOP module from the BIOS with our newly extracted and modified EG2 module. So we have to compress it in the same way using the program [EFIrom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/Tools/EfiRom):
 
@@ -24,11 +24,23 @@ The GOP part is a compressed version of a similar EFI module, we want to replace
 
 This call creates a file named `M370-2820-EG2_.rom` with device-id `0x6820` and vendor-id `0x1002 `. The "-p" argument makes EfiRom create a PCI 2.3 header instead of a PCI 3.0 header. This resulting [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370-2820-EG2_.rom) can be used to replace the GOP part using the hex editor, again.
  
+### Replace the GOP with the newly created EG2 part using Hex Fiend
 
-## Replace the GOP with the newly created EG2 part using Hex Fiend
+This is the most easy exercise we will probably see here within the wiki. First duplicate the GOP BIOS `W5170M-GOP.rom` and rename it to `W5170M-EG2.rom`. The art is to choose the correct edit mode (overwrite), open the `W5170M-EG2.rom` with this overwrite mode and the newly created `M370-2820-EG2_.rom`, select all from the latter file in the editor and copy it to the buffer using the well known command+C, move over to the first file, place the cursor front of the second part of the BIOS starting with the `55AA` (which denotes the beginning of either the legacy or GOP BIOS part) and insert (in overwrite mode) the buffer using command+V. Now save the modified file with name `W5170M-EG2.rom`. You are done with creating an EFI Boot Screen BIOS for this card. 
 
-## Add the EDIDParser and CoreEG2 to OpenCore drivers section or the iMac firmware, in the latter case you the the EFI boot picker functionality on boot by pressing alt/option
+### Add the EDIDParser and CoreEG2 to OpenCore drivers section or the iMac firmware, in the latter case you the the EFI boot picker functionality on boot by pressing alt/option
 
-## Getting around the 128k (0x20000) size limitation (not really)
+For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
+
+1. First update the firmware of your iMac to the [known latest version](https://eclecticlight.co/2018/10/31/which-efi-firmware-should-your-mac-be-using-version-3/). This site contain the latest versions. Apple stopped with updates when High Sierra went out of software support. So you can update your iMac by installing High Sierra on an internal disk an apply all available update, possibly the last security update will do the job. 
+2. Now save the most recent firmware using the Romtool app.
+3. Apply the modifications as described in the video. Create a copy of the firmware file and keep an unmodified original file.
+4. Write the modified firmware back to the system board using a CH341A clip programmer. 
+
+Apple shut down the software BIOS flashing capability in most systems to fix a security hole. 
+
+After installing the W5170M card, flashing the newly EG2 BIOS the iMac should show an EFI Boot Screen on an external display. 
+
+### Getting around the 128k (0x20000) size limitation (not really)
 
 This is the most difficult part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. 
