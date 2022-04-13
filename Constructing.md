@@ -18,7 +18,7 @@ Since the EDIDParser and CoreEG2 can be re-used in all EFI BIOS I will simply ad
 
 * compress the efi module into an compatible EG2 BIOS
 
-The GOP part is a compressed version of a similar EFI module, we want to replace the GOP module from the BIOS with our newly extracted and modified EG2 module. So we have to compress it in the same way using the program EFIrom:
+The GOP part is a compressed version of a similar EFI module, we want to replace the GOP module from the BIOS with our newly extracted and modified EG2 module. So we have to compress it in the same way using the program [EFIrom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/Tools/EfiRom):
 
 `./EfiRom -ec M370.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_.rom`
 
