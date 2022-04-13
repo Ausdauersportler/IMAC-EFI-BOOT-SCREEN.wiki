@@ -36,7 +36,7 @@ Now save the modified file with name [W5170M-EG2.rom](https://github.com/Ausdaue
 
 For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
 
-1. First update the firmware of your iMac to the [known latest version](https://eclecticlight.co/2018/10/31/which-efi-firmware-should-your-mac-be-using-version-3/). This site contain the latest versions. Apple stopped with updates when High Sierra went out of software support. So you can update your iMac by installing High Sierra on an internal disk an apply all available update, possibly the last security update will do the job. 
+1. First update the firmware of your iMac to the [known latest version](https://eclecticlight.co/2018/10/31/which-efi-firmware-should-your-mac-be-using-version-3/). This version 3 of an ongoing series of posts contain the latest versions for the Apple systems we can modify. Apple stopped with updates when High Sierra went out of software support. So you can update your iMac by installing High Sierra on an internal disk an apply all available update, possibly the last security update will do the job. 
 2. Now save the most recent firmware using the Romtool app.
 3. Apply the modifications as described in the video. Create a copy of the firmware file and keep an unmodified original file.
 4. Write the modified firmware back to the system board using a CH341A clip programmer. 
