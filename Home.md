@@ -9,6 +9,7 @@ OpenCore and the rise of the [OpenCore Legacy Patcher](https://dortania.github.i
 Unfortunately there is no other way to force a boot selection of all attached internal SATA and external USB devices than using an EFI boot picker. The only noticeable exception is pressing and holding the C key after power on and during the boot phase forcing the system to boot from the internal DVD (but this needs the DVD to be in good shape). You need to create an bootable OpenCore CD. Another way out would be using a FireWire cable and using the Target Disk Mode (by pressing and holding the T key during power on and boot) and mount the internal disks of your iMac from another Mac and fix the software problem. Both solutions need additional hardware - which is not in place in any case.
 
 ## How I am going to fill this repository
-After getting all information together I applied the process to create EFI BIOS versions for most of the GPU cards listed on the main page. My plan is to describe the complete process and filling the gaps of missing informations with screen shots and text. I have no fixed script yet so the structure and page naming may change once in a while.
+After getting all information together I applied the process to create EFI BIOS versions for most of the GPU cards listed on the main page. My plan is to describe the complete process and filling the gaps of missing pieces with screen shots and more written text. I have no fixed script yet so the structure and page naming may change once in a while.
 
-After finishing the programmers documentation I will publish all data and BIOS versions...may take some days.
+After finishing the programmers documentation I will publish all data and BIOS versions...this may take some days.
+No, I have no plans to create a video to visualize parts of the process, however I may refer to some videos if I find suitable ones.
