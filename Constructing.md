@@ -6,9 +6,9 @@ Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY 
 
 ![Finding the Apple video BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/UEFITool-NE.png)
 
-Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the file into the hex editor Hexfiend.
+Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/VenusEG2.efi) into the hex editor Hex Fiend.
 
-Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more where the original Apple frame buffer name `Ramen` is used, search it and replace all strings starting with `ATY,Ramen` to `ATY,AMDFB`. In this particular case it will be only a single other one. Save and rename the file to M370.efi after making al changes.
+Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more where the original Apple frame buffer name `Ramen` is used, search it and replace all strings starting with `ATY,Ramen` to `ATY,AMDFB`. In this particular case it will be only a single other one. Save and rename the file to [M370.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370.efi) after making all changes.
 
 ![Changing the frame buffer name](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/Ramen.png)
 
@@ -17,6 +17,13 @@ The list of supported device IDs of this software are right behind the spot you 
 Since the EDIDParser and CoreEG2 can be re-used in all EFI BIOS I will simply add the files to the repository instead of describing the extraction in detail. It follows the same scheme as just described from the same source file.
 
 * compress the efi module into an compatible EG2 BIOS
+
+The GOP part is a compressed version of a similar EFI module, we want to replace the GOP module from the BIOS with our newly extracted and modified EG2 module. So we have to compress it in the same way using the program EFIrom:
+
+`./EfiRom -ec M370.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_.rom`
+
+This call creates a file named `M370-2820-EG2_.rom` with device-id `0x6820` and vendor-id `0x1002 `. The "-p" argument makes EfiRom create a PCI 2.3 header instead of a PCI 3.0 header. This resulting [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370-2820-EG2_.rom) can be used to replace the GOP part using the hex editor, again.
+ 
 
 * replaces the GOP with the newly created EG2 part
 
