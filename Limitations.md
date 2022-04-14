@@ -8,7 +8,7 @@ But there are more limitations. Currently we are no able to change the output ch
 
 The Venus based cards M5100, M6000, and W5170M show the EFI boot picker on an external display, only. You need to press alt/option on boot to force the EFI boot picker on the external screen, otherwise normal booting goes on and when OpenCore has been installed the external display shows the OC boot picker (if enabled in the OpenCore config.plist).
 
-The Saturn and Amethyst based cards M6100, W6170M, W7170M, and S7100X use but do not enable the backlight on the internal LCD of the iMac on boot to visualize the EFI picker. So booting happens in the dark, but of course one can force the EFI boot picker to work by pressing alt/option on boot and one can try to use it blindly. This is still better in some cases than no boot selection at all. At least there is a wire-mod known to enable the internal LCD (connecting the constant 3V from the power supply to the PWM input of the inverter board using a switch). 
+The Saturn and Amethyst based cards M6100, W6170M, W7170M, and S7100X use the internal LCD of the iMac (but do not enable the backlight) on boot for the EFI picker. So booting happens in the dark, but of course one can force the EFI boot picker to work by pressing alt/option on boot and one can try to use it blindly. This is still better in some cases than no boot selection at all. At least there is a hardware wire-mod known to enable the internal LCD (connecting the constant 3V from the power supply to the PWM input of the inverter board using a simple switch). 
 
 ![Amethyst and Saturn wire-mod](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/hot-wire-pwm-EG.jpg)
 
