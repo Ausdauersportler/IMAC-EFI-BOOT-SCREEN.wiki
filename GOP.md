@@ -15,7 +15,7 @@ All BIOS parts have a header  starting with `AA55` and a PCI data structure, sho
 
 ![Recognizing the BIOS structure in Hex Fiend using the PCI_OPTIONS_ROM template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/PC_OPTION_ROM.png)
 
-You can see the length of counted in blocks is mentioned two times within the legacy BIOS part, in the header it is called `Image Size` (79) and within the PCI Data Structure it is called `Image Length` (79, too). In case you manually modify the BIOS cutting away parts you have to manually recalculate the new block size (measured in 512 byte) and change both entries. In the last step use ATOMTableResize to recalculate the check sum. 
+You can see the length of legacy BIOS part counted in blocks is mentioned two times within the print out on the right hand side, in the `ROM Header 0` it is called `Image Size` (79) and within the `PCI Data Structure` it is called `Image Length` (79, too). In case you manually modify the BIOS cutting away parts you have to manually recalculate the new block size (measured in 512 byte) and change both entries. In the last step use ATOMTableResize to recalculate the checksum. 
 
 ### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
 
