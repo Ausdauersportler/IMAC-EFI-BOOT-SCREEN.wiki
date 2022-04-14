@@ -6,6 +6,15 @@ So very first step will be adjusting the output connector table (OBJ_INFO module
 
 More details to follow ...
 
+### some basics
+
+The usable part of the BIOS has a fixed length of 0x20000 bytes (131072 in decimal). These 0x20000 bytes are divided in 256 blocks of 512 bytes. So all BIOS parts together (legacy and GOP and possible other modules) cannot exceed this 256 blocks. In general both the legacy and GOP part have nearly equal size near 120 blocks, which leaves literally no space for additional modules (aka code). 
+The internal structure demands to start on block boundaries, this is why you always start replace actions at the very same spot or you have to cross check if the starting address were you insert the new BIOS part is a multiple of 512.
+
+All BIOS parts have a header  starting with `AA55` and a PCI data structure, short body, starting with `PCIR`. Even without the help of the pci_option_rom template of Hex Fiend one will find those points in the BIOS.
+
+![Recognizing the BIOS structure in Hex Fiend using the PCI_OPTIONS_ROM template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/PC_OPTION_ROM.png)
+
 ### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
 
 You can mix and match modules found within the legacy BIOS of a common AMD GPU family (e.g. Venus) using this software. So if you already have adjusted the OBJ_INFO module responsible for connector settings to drive the iMac internal display you can pull this module out of a working BIOS and transplant it into a currently non working vBIOS of the same family. In fact I used the W5170M from a blue AMD card later for all other card to enable the backlight on internal display on iMacs (here a green HP W5170M, a red Dell M5100 and finally a blue MXM-B M6000). This is the most easy way to get this most important part done.
