@@ -36,7 +36,7 @@ Now save the modified file with name [W5170M-EG2.rom](https://github.com/Ausdaue
 
 There are two ways to test our newly created BIOS. 
 
-1. You can either add the EFI modules to the driver section of your OpenCore config.plist as shown here:
+A. You can either add the EFI modules to the driver section of your OpenCore config.plist as shown here:
 
 ```             
                 <key>Drivers</key>
@@ -64,7 +64,7 @@ There are two ways to test our newly created BIOS.
 
 On boot you will (of course) not be able to force the EFI Boot Screen since both modules are clearly loaded late through OpenCore long after the first disk access and boot disk selection (obviously OpenCore has to reside on the boot disk). But you can check the functionality, the Apple system_profiler should report an EFI BIOS loaded.
 
-2. The second method give you the full functionality, but comes at the cost of great work and a firmware modification. As I wrote before the adoption rate is low, but it works great!
+B. The second method give you the full functionality, but comes at the cost of great work and a firmware modification. As I wrote before the adoption rate is low, but it works great!
 
 For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
 
