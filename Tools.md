@@ -20,3 +20,5 @@ mainly helpful for quickly inspecting the VRAM_Info ATOM object and for correcti
 doesn't run in wine, so Windows only
 10. [UEFIRomExtract](https://github.com/andyvand/UEFIRomExtract)
 can be used to extract and decompress GOP or CoreEG2 EFI drivers from a VBIOS file
+11. [RomTool](http://dosdude1.com/apps/ROMTool.zip) to save the iMac firmware. The Archive has been encrypted by the Author, password is `rom`.
+12. [UEFITool-NE](https://github.com/LongSoft/UEFITool) can be used to modify the iMac firmware or extract modules for BIOS programming from it.
