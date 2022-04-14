@@ -17,3 +17,6 @@
 
 ## Tools
 * [Tools](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Tools) 
+
+## Open Projects
+* [Projects](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Projects) 
