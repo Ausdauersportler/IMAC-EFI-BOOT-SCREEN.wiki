@@ -14,6 +14,6 @@ The Saturn and Amethyst based cards M6100, W6170M, W7170M, and S7100X use but do
 
 This way the EFI boot screen becomes visible with constant illumination, if the user wants to have a working brightness control one has to switch back to normal wiring after macOS boot has been completed and drivers took over control of the hardware.
 
-The Baffin and Ellesmere based cards W4130, W4150, W4170, RX480, and WX7100 enable the internal LCD on boot if either an external display has been connected or a miniDP emulator stick has been plugged in. This comes close to the orgiginal EFI boot picker functionality.
+The Baffin and Ellesmere based cards W4130, W4150, W4170, RX480, and WX7100 enable the internal LCD on boot if either an external display has been connected or a miniDP emulator stick has been plugged in. This comes close to the original EFI boot picker functionality.
 
 I have not tested any of the BIOS versions with Windows, so it may work, or not. 
