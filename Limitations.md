@@ -4,6 +4,16 @@ Some Apple systems use different AMD GPU versions (like the MacPro6,1 uses AMD T
 
 The usable address space for all AMD vBIOS modifications is limited (to my knowledge) to the first 128k when to be used in the iMacs listed above. Unfortunately these three parts need more space than the GOP driver found in most modern AMD vBIOS versions. So we were not able to simply replace the GOP with the EFI parts. We had to cut out unused parts from the vBIOS, which is the VGA driver. So we sacreficed Windows accerelated mode in order to gain an EFI boot picker for macOS only systems. You can still use windows in VESA mode for most applications using this vBIOS versions including the tools listed below. This method has been developed to come around the more complicated firmware modification within the target system.
 
+### iMac12,2 corner cases
+
+All the Saturn and Amethyst cards do not work in the iMac12,2 system properly with any BIOS version (GOP or EG2 or EFI). All those cards are of type MXM-B and will fit physically only in the big 27" model, additionally the TDP of those cards is 75W minimum, input can only be supplied by the 310W 27" PSU, heat output can only be guaranteed by the bigger iMac12,2 MXM-B heat sink in conjunction with bigger space to get the hot air out of the closes system.
+
+We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. Currently no real fixes have been found and in comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we are unable to spot the differences in hardware architecture or firmware programming responsible fro this weird behavior. 
+
+Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to save this no post issue currently not workaround has been found. The Ellesmere Ver 1.1 WX7100 works perfectly in iMac12,2 systems.
+
+### LCD backlight and connector settings
+
 But there are more limitations. Currently we are no able to change the output channel of the EFI boot picker. Some versions offer an invisible boot picker (on the main internal LCD, but the backlight will not be switched on), some a visible one only on an external display connected via display port and a few on the internal main LCD. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler.
 
 The Venus based cards M5100, M6000, and W5170M show the EFI boot picker on an external display, only. You need to press alt/option on boot to force the EFI boot picker on the external screen, otherwise normal booting goes on and when OpenCore has been installed the external display shows the OC boot picker (if enabled in the OpenCore config.plist).
