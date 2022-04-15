@@ -6,6 +6,12 @@ So very first step will be adjusting the output connector table (OBJ_INFO module
 
 More details to follow ...
 
+### Limitations, again
+
+The Saturn and Amethyst cards do not work in the iMac12,2 system properly. All those cards are of type MXM-B and will fit physically only in the big 27", additionally the TDP of those cards is 75W minimum, input can only be supplied by the bigger 27 PSU, heat output can only be guaranteed by the bigger MXM-B heat sink in conjunction with bigger space to get the hot air out of the closes system.
+We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. Currently no real fixes have been found and in comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we are unable to spot the differences in hardware architecture or firmware programming responsible fro this weird behavior. 
+Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to save this no post issue currently not workaround has been found.
+
 ### some basics
 
 The usable part of the BIOS has a fixed length of 0x20000 bytes (131072 in decimal). These 0x20000 bytes are divided in 256 blocks of 512 bytes. So all BIOS parts together (legacy and GOP and possible other modules) cannot exceed this 256 blocks. In general both the legacy and GOP part have nearly equal size near 120 blocks, which leaves literally no space for additional modules (aka code). 
