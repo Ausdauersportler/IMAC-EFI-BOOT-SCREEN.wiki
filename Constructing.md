@@ -85,6 +85,8 @@ Apple shut down the software BIOS flashing capability in most Apple Mac systems 
 
 After installing the W5170M card, flashing the newly EG2 BIOS to the card, the iMac should show an EFI Boot Screen on an external display when pressing alt/option on boot.
 
+C. The third solution would have been to add the EDIDParser_x64_.rom and CoreEG2_x64_.rom in the same way as we just added the EG2 part. One would have to change the `Last Image Index` of the EG2 part to `0x00`, add both parts using the Hex Fiend editor, change the `Last Image Index` of the real last part now to `0x80`, flash the BIOS and we would be ready. Unfortunately the chip on this particular W5170M card and more importantly the BIOS itself is limited to the size of 0x20000 = 131072 bytes. You can cross check the file sizes, this would not work out.
+
 ### Getting around the 128k (0x20000) size limitation (not really)
 
 This is the most difficult part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. 
