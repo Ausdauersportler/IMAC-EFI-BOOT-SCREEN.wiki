@@ -14,7 +14,7 @@ Now find frame buffer name and change if with fantasy name to force the usage of
 
 The list of supported device IDs of this software are right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly.
 
-Since the EDIDParser and CoreEG2 can be re-used in all EFI BIOS I will simply add the files to the repository instead of describing the extraction in detail. It follows the same scheme as just described from the same source file.
+After some investigation [Nick [D]vB](https://forums.macrumors.com/threads/boot-menus-for-graphics-output-protocol-amd-only-see-page-13.2089181/post-27483593) found out the iMac17,1 versions of the EDIDParser and CoreEG2 will work in an optimal way while other versions failed. These modules can be re-used in all EFI BIOS. Files are added to the repository instead of describing the extraction from the iMac17,1 firmware in detail. It follows the same scheme as just described from a different source file.
 
 ### Compress the EFI module into a compatible EG2 BIOS
 
