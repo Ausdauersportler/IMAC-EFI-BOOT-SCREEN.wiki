@@ -20,14 +20,19 @@ More details to follow ...
 
 ### some basics
 
-The usable part of the BIOS has a fixed length of 0x20000 bytes (131072 in decimal). These 0x20000 bytes are divided in 256 blocks of 512 bytes. So all BIOS parts together (legacy and GOP and possible other modules) cannot exceed this 256 blocks. In general both the legacy and GOP part have nearly equal size near 120 blocks, which leaves literally no space for additional modules (aka code). 
-The internal structure demands to start on block boundaries, this is why you always start replace actions at the very same spot or you have to cross check if the starting address were you insert the new BIOS part is a multiple of 512.
+The usable storage of the BIOS has a fixed length of 0x20000 bytes (131072 in decimal) regardless which chip size you may find on physical MXM cards. These 0x20000 bytes are divided in 256 blocks of 512 bytes. So all BIOS parts together (legacy and GOP and possible other parts) cannot exceed this 256 blocks. In general both the legacy and GOP part have nearly equal size near 120 blocks, which leaves literally no space for additional parts (aka code). 
+
+The internal structure demands to start on block boundaries, this is why you always start replace actions at the very same spot or you have to cross check if the starting address were you insert the new BIOS part is a multiple of 512 (byte).
 
 All BIOS parts have a header  starting with `AA55` and a PCI data structure, short body, starting with `PCIR`. Even without the help of the pci_option_rom template of Hex Fiend one will find those points in the BIOS.
 
 ![Recognizing the BIOS structure in Hex Fiend using the PCI_OPTIONS_ROM template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/PC_OPTION_ROM.png)
 
 You can see the length of legacy BIOS part counted in blocks is mentioned two times within the print out on the right hand side, in the `ROM Header 0` it is called `Image Size` (79) and within the `PCI Data Structure` it is called `Image Length` (79, too). In case you manually modify the BIOS cutting away parts you have to manually recalculate the new block size (measured in 512 byte) and change both entries. In the last step use ATOMTableResize to recalculate the checksum. 
+
+You may have noticed from the upper picture that there is a `Last Image Index` marked. If it has the value `0x80` the computer stops reading/interpreting code after that part. If you add additional parts you have to make sure, the last part has the value `0x80`, all former ones the value `0x00`. It is quite easy. If you want to disable training parts from being used just set the `Last Image Index` in the last module you want to use to `0x80` and recalculate the checksum (only if it is the first legacy part you have altered). The first part has an index value of `0x00`, the latter GOP part an index value of `0x80`. We will see EFI BIOS versions having four such parts.
+
+The checksum does only apply to the first legacy part. Whenever you change data there a recalculation is necessary. Changing the next parts does not change the checksum at all!
 
 ### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
 
