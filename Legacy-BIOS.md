@@ -1,0 +1,1 @@
+This page describes some details (mostly knowledge collected from other sites and threads) about the AMD legacy BIOS part and tools to analyze and modify it properly.
