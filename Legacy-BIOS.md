@@ -1,13 +1,5 @@
 This sections describes what you find in general on a PC Laptop MXM card and what tools are needed to make the vBIOS iMac compatible. The AMD BIOS contains in general two parts, the first is called legacy BIOS responsible for all functionality containing data and code for a number or modules, like the VRAM_INFO (responsible for VRAM type support). In general one can assume that the BIOS coming with a card already supports all hardware including the VRAM chips. We will focus on this first part here.
 
-Basic structure of the legacy part.
-
-- header
-- tables of functional modules 
-- vga bios itself
-- data of functional modules 
-- code of functional modules 
-
 Tools to analyze:
 
 - atomdis (prints out module table structure and addresses
@@ -33,6 +25,17 @@ You can see the length of legacy BIOS part counted in blocks is mentioned two ti
 You may have noticed from the upper picture that there is a `Last Image Index` marked. If it has the value `0x80` the computer stops reading/interpreting code after that part. If you add additional parts you have to make sure, the last part has the value `0x80`, all former ones the value `0x00`. It is quite easy. If you want to disable training parts from being used just set the `Last Image Index` in the last module you want to use to `0x80` and recalculate the checksum (only if it is the first legacy part you have altered). The first part has an index value of `0x00`, the latter GOP part an index value of `0x80`. We will see EFI BIOS versions having four such parts.
 
 The checksum does only apply to the first legacy part. Whenever you change data there a recalculation is necessary. Changing the next parts does not change the checksum at all!
+
+Basic structure of the legacy part
+
+- header starting with AA55
+- PCI Data Structure starting with PCIR
+> - command address table (of modules, atomdis prints this out)
+> - data address table (of modules)
+> - vga bios itself
+> - command tables (of modules) 
+> - data tables (of modules)
+
 
 ### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
 
