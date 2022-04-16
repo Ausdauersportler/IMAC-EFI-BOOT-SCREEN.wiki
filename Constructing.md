@@ -14,7 +14,7 @@ Now find frame buffer name and change if with fantasy name to force the usage of
 
 The list of supported device IDs of this software are right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly.
 
-After some investigation [Nick [D]vB](https://forums.macrumors.com/threads/boot-menus-for-graphics-output-protocol-amd-only-see-page-13.2089181/post-27483593) found out the iMac17,1 versions of the EDIDParser and CoreEG2 will work in an optimal way while other versions failed. These modules can be re-used in all EFI BIOS. Files are added to the repository instead of describing the extraction from the iMac17,1 firmware in detail. It follows the same scheme as just described from a different source file.
+After some investigation [Nick [D]vB](https://forums.macrumors.com/threads/boot-menus-for-graphics-output-protocol-amd-only-see-page-13.2089181/post-27483593) found out the iMac17,1 versions of the [EDIDParser_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/EDIDParser_x64.efi) and [CoreEG2_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/CoreEG2_x64.efi) will work in an optimal way while other versions failed. These modules can be re-used in all EFI BIOS. Files are added to the repository instead of describing the extraction from the iMac17,1 firmware in detail. It follows the same scheme as just described from a different source file.
 
 ### Compress the EFI module into a compatible EG2 BIOS
 
@@ -23,7 +23,15 @@ The GOP part is a compressed version of a similar EFI module, we want to replace
 `./EfiRom -ec M370.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_.rom`
 
 This call creates a file named `M370-2820-EG2_.rom` with device-id `0x6820` and vendor-id `0x1002 `. The "-p" argument makes EfiRom create a PCI 2.3 header instead of a PCI 3.0 header. This resulting [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370-2820-EG2_.rom) can be used to replace the GOP part using the hex editor, again.
- 
+
+You can convert the other two EFI modules into compressed BIOS code in the very same way (and any other EFI module), i.e.:
+
+`./EfiRom -ec EDIDParser_x64.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o EDIDParser_x64_.rom`
+
+`./EfiRom -ec CoreEG2_x64.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o CoreEG2_x64_.rom`
+
+When needing this BIOS code for different AMD GPU with a different device-id just change it the in command line or edit the output file. In fact the only difference after running `EfiRom` within the output file is the device-id entry within the BIOS PCI Data Structure (aka body). One can easily spot and change it using Hex Fiend. Since it is not in the legacy part no checksum adjustment is needed.
+
 ### Replace the GOP with the newly created EG2 part using Hex Fiend
 
 This is the most easy exercise we will probably see here within the wiki. First duplicate the GOP BIOS [W5170M-GOP.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/GOP/W5170M-GOP.rom) and rename it to `W5170M-EG2.rom`. The art is to choose the correct edit mode (overwrite), open the `W5170M-EG2.rom` with this overwrite mode and the newly created [M370-2820-EG2_.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370-2820-EG2_.rom) in `Read-only` mode, select all data from the latter file in the editor and copy it to the buffer using the well known command+C, move over to the first file, place the cursor exactly in front of the second part of the BIOS starting with the `55AA` (which denotes the beginning of either the legacy or GOP BIOS part) and insert (in overwrite mode) the buffer using command+V. 
