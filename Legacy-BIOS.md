@@ -2,8 +2,8 @@ This sections describes what you find in general on a PC Laptop MXM card and wha
 
 Tools to analyze:
 
-- atomdis (prints out module table structure and addresses
-- ATOMTableResuze (allow to change complete modules and recalculates the CRC32 checksum)
+- atomdis (prints out data and command tables)
+- ATOMTableResize (allow to change complete modules and recalculates the CRC32 checksum)
 
 
 So very first step will be adjusting the output connector table (OBJ_INFO module) within the legacy BIOS part. This is in general necessary because the PC cards have been used in Laptops with different hardware and different video ports. We need at least one connector of type eDP with correct parameters, and another of type DP to drive the external (miniDP) connected monitor. Only in a single case the BIOS came already correctly configured.
