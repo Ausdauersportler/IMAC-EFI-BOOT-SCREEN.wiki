@@ -16,7 +16,7 @@ The usable storage of the BIOS has a fixed length of 0x20000 bytes (131072 in de
 
 The internal structure demands to start on block boundaries, this is why you always start replace actions at the very same spot or you have to cross check if the starting address were you insert the new BIOS part is a multiple of 512 (byte).
 
-All BIOS parts have a header  starting with `AA55` and a PCI data structure, short body, starting with `PCIR`. Even without the help of the pci_option_rom template of Hex Fiend one will find those points in the BIOS.
+All BIOS parts have a header  starting with `0xAA55` and a PCI data structure, short body, starting with `0x50434952` which is PCIR in ascii and both can be visually spotted using hex editor. One can have more than two those parts chained together in a single BIOS.
 
 ![Recognizing the BIOS structure in Hex Fiend using the PCI_OPTIONS_ROM template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/PC_OPTION_ROM.png)
 
