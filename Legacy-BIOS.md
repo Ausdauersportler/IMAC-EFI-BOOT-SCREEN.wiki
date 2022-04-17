@@ -22,9 +22,9 @@ All BIOS parts have a header  starting with `0xAA55` and a PCI data structure, s
 
 You can see the length of legacy BIOS part counted in blocks is mentioned two times within the print out on the right hand side, in the `ROM Header 0` it is called `Image Size` (79) and within the `PCI Data Structure` it is called `Image Length` (79, too). In case you manually modify the BIOS cutting away parts you have to manually recalculate the new block size (measured in 512 byte) and change both entries. In the last step use ATOMTableResize to recalculate the checksum. 
 
-You may have noticed from the upper picture that there is a `Last Image Index` marked. If it has the value `0x80` the computer stops reading/interpreting code after that part. If you add additional parts you have to make sure, the last part has the value `0x80`, all former ones the value `0x00`. It is quite easy. If you want to disable training parts from being used just set the `Last Image Index` in the last module you want to use to `0x80` and recalculate the checksum (only if it is the first legacy part you have altered). The first part has an index value of `0x00`, the latter GOP part an index value of `0x80`. We will see EFI BIOS versions having four such parts.
+You may have noticed from the upper picture that there is a `Last Image Index` marked. If it has the value `0x80` the computer stops reading/interpreting code after that part. If you add additional parts you have to make sure, the last part has the value `0x80`, all former ones the value `0x00`. It is quite easy. If you want to disable trailing parts from being used just set the `Last Image Index` in the last module you want to use to `0x80` and recalculate the checksum. The first part has an index value of `0x00`, the latter GOP part an index value of `0x80`. We will see EFI BIOS versions having four such parts, of course only the last one using the `0x80`.
 
-The checksum does only apply to the first legacy part. Whenever you change data there a recalculation is necessary. Changing the next parts does not change the checksum at all!
+The checksum does only apply to the first legacy part. Whenever you change data there a recalculation is necessary. Changing the following parts does not change the checksum at all!
 
 Basic structure of the legacy part
 
