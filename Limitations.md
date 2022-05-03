@@ -10,7 +10,7 @@ All the Saturn and Amethyst cards do not work in the iMac12,2 system properly wi
 
 We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. Currently no real fixes have been found. In comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we are unable to spot the differences in hardware architecture or firmware programming responsible for this weird behavior. 
 
-Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to resolve this no post issue, currently not workaround has been found. The Ellesmere Ver 1.1 WX7100 works perfectly in iMac12,2 systems.
+Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to resolve this no post issue, currently no workaround has been found. The Ellesmere Ver 1.1 WX7100 works perfectly in iMac12,2 systems.
 
 ### LCD backlight and connector settings
 
