@@ -1,3 +1,5 @@
+Used Tools
+
 1. [ATOMTableResize](https://www.overclock.net/threads/gui-tool-atomtableresize.1686521/)
 Exchange and modify ATOM objects easily, automatically fixing the checksum upon saving - can be used together with "Hex Fiend" by adding the correct path in the file "editor.ini"
 2. [Hex Fiend](https://hexfiend.com/), together with PCI option ROM [template](https://gist.github.com/al3xtjames/b58f22f12bd4952e08c9f30195cc8de6)
@@ -22,3 +24,7 @@ doesn't run in wine, so Windows only
 can be used to extract and decompress GOP or CoreEG2 EFI drivers from a VBIOS file
 11. [RomTool](http://dosdude1.com/apps/ROMTool.zip) to save the iMac firmware. The Archive has been encrypted by the Author, password is `rom`.
 12. [UEFITool-NE](https://github.com/LongSoft/UEFITool) can be used to modify the iMac firmware or extract modules for BIOS programming from it.
+
+Other great resources:
+
+1. The [AMD and NVIDIA GOP update](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917) explains in great detail how to add a GOP (manually and with a tool provided there) to an existing vBIOS and how the PCIR header structure is constructed. I am using the manual method described there when doing all modifications here.
