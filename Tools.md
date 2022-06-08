@@ -28,3 +28,5 @@ can be used to extract and decompress GOP or CoreEG2 EFI drivers from a VBIOS fi
 Other great resources:
 
 1. The [AMD and NVIDIA GOP update](https://winraid.level1techs.com/t/amd-and-nvidia-gop-update-no-requests-diy/30917) explains in great detail how to add a GOP (manually and with a tool provided there) to an existing vBIOS and how the PCIR header structure is constructed. I am using the manual method described there when doing all modifications here.
+2. The [AMD Linux header files](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/amd/include/atomfirmware.h) can be used to understand the legacy part, valid for NAVI and later.
+3. The older [AMD Linux header files]( https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h) can be used to understand the legacy part of all other and older GPU versions we are talking about here.
