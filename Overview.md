@@ -2,7 +2,7 @@ The basic recipe is searching for an Apple Mac model with uses the same GPU (typ
 
 AMD has tried to confuse customers with an endless series or rebranding and renaming of only a few different GPU cores. So one can group all the AMD GPU types (here we focus on MXM modules, only) into different subsets using the same driver and firmware on macOS and Apple systems.
 
-1. Venus (M5100, M6000, W5170M)
+1. Venus (M4000, M5100, M6000, W5170M)
 2. Saturn (M6100, W6170M)
 3. Amethyst (W7170M, S7100X)
 4. Baffin (WX4130, WX4150, WX4170)
