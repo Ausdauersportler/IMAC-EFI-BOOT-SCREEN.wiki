@@ -9,38 +9,49 @@ Unfortunately there are more than up to 7 functions and more than 20 locations s
 His notes revealed this mapping and these functions (IDA just use numbers to identify different functions found in the compiled code) from this compiled code M370.efi (on the left hand side you see the values found from the Apple vBIOS versions and on the right hand side the new target value found from the working legacy vBIOS 
 
 senseID
-```0x06 -> 0x03
+```
+0x06 -> 0x03
 0x01 -> 0x04
 0x02 -> 0x01
-0x05 -> 0x02```
+0x05 -> 0x02
+```
+
 HotPlugID
-```5 -> 3
+```
+5 -> 3
 1 -> 4
 2 -> 1
-3 -> 2```
+3 -> 2
+```
 
 txmit
-```0x20 -> 0x12
+```
+0x20 -> 0x12
 0x11 -> 0x22
 0x12 -> 0x11
-0x10 -> 0x21```
+0x10 -> 0x21
+```
 
 enc
-```0x1 -> 0x4
+```
+0x1 -> 0x4
 0x2 -> 0x5
 0x4 -> 0x2
-0x0 -> 0x3```
+0x0 -> 0x3
+```
 
 Where and what to change?
 
-```sub_16E90 (enc)
+```
+sub_16E90 (enc)
 sub_17160 (txmit & enc)
 sub_17570 (txmit)
 sub_1A340 (HotPlugID-1)
 sub_1C5E0 (HotPlugID-1)
 sub_1C640 (senseID)
 sub_1C7F0 (txmit)
-sub_1CA90 (txmit & HotPlugID-1)```
+sub_1CA90 (txmit & HotPlugID-1)
+```
 
 Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool or Hex Fiend. One would have to compress the result in the same way as shown on the Constructing page before. 
 
