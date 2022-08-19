@@ -1,20 +1,21 @@
 Recently @dfranetic picked up where @internetzel and I stopped on fixing the EG2 backlight problem. Currently most EG2 modded vBIOS enable the EFI boot screen either on an external miniDP connected additional display (visibly, Venus and Polaris) or on the internal LCD, but the backlight remains disabled (Saturn and Tonga). This has been discussed briefly on the limitations page. At the same time the GOP vBIOS versions using OpenCore are able to enable the backlight on OpenCore boot. The EG2 modules (which one may call the Apple GOP) replaces the AMD GOP. So it is pretty clear where to start with modifications.
 
-Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations were values like enc, txmit, hotplugID & senseID are set within the EG2 modules we pulled from Apple firmware files.
+Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files.
 
-Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsocks_bios_decoder) from legacy vBIOS found in the already published iMac GOP versions (target values) and Apple vBIOS versions pulled from the IO registry explorer (most likely the new source values set in the EG2 driver found in the firmware of the newer Macs) one can map the values listed above. 
+Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsocks_bios_decoder) from legacy parts found in the already published iMac GOP vBIOS versions (target values) and Apple vBIOS versions pulled from the IO registry explorer (most likely the new source values set in the EG2 driver found in the firmware of the newer Macs) one can map the values listed above. 
 
 Unfortunately there are more than up to 7 functions and more than 20 locations scattered all over the vBIOS. Our first attempt failed because of the combinatorial explosion when testing each mod or subset of mod separately.  @dfranetic used a more direct _change everything at once_ approach and succeeded immediately with this W5170M Venus card vBIOS.
 
-His notes revealed this mapping and these functions (IDA just use numbers to identify different functions found in the compiled code) from this compiled code VenusEG2.efi (on the left hand side you see the values found from the Apple vBIOS versions and on the right hand side the new target value found from the working legacy vBIOS 
+His notes revealed this mapping and these functions (IDA just use numbers to identify different functions found in the compiled code) from this compiled code M370.efi (on the left hand side you see the values found from the Apple vBIOS versions and on the right hand side the new target value found from the working legacy vBIOS 
 
-senseids
-`0x06 -> 0x03`
-`0x01 -> 0x04`
-`0x02 -> 0x01`
-`0x05 -> 0x02`
-
-HotPlugIDs
+senseID
+```
+0x06 -> 0x03
+0x01 -> 0x04
+0x02 -> 0x01
+0x05 -> 0x02
+```
+HotPlugID
 `5 -> 3`
 `1 -> 4`
 `2 -> 1`
