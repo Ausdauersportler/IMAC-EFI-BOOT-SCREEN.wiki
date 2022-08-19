@@ -1,5 +1,51 @@
 Recently @dfranetic picked up where @internetzel and I stopped on fixing the EG2 backlight problem. Currently most EG2 modded vBIOS enable the EFI boot screen either on an external miniDP connected additional display (visibly, Venus and Polaris) or on the internal LCD, but the backlight remains disabled (Saturn and Tonga). This has been discussed briefly on the limitations page. At the same time the GOP vBIOS versions using OpenCore are able to enable the backlight on OpenCore boot. The EG2 modules (which one may call the Apple GOP) replaces the AMD GOP. So it is pretty clear where to start with modifications.
 
-Using a disassembler (IDA64) he was able to spot a lot of locations were values like enc, txmit, hotplugID & senseID are set within the EG2 modules we pulled from Apple firmware files.
+Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations were values like enc, txmit, hotplugID & senseID are set within the EG2 modules we pulled from Apple firmware files.
 
-Comparing the outputs of both bios decoder tools from GOP and EG2 vBIOS versions one can map the values listed above. There are more than 20 locations scattered all over the vBIOS and our first attempt failed because of the combinatorial explosion when testing each mod or subset of mod separately.  @dfranetic used a change everything at once approach and succeeded immediately with this W5170M Venus card vBIOS.
+Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsocks_bios_decoder) from legacy vBIOS found in the already published iMac GOP versions (target values) and Apple vBIOS versions pulled from the IO registry explorer (most likely the new source values set in the EG2 driver found in the firmware of the newer Macs) one can map the values listed above. 
+
+Unfortunately there are more than up to 7 functions and more than 20 locations scattered all over the vBIOS. Our first attempt failed because of the combinatorial explosion when testing each mod or subset of mod separately.  @dfranetic used a more direct _change everything at once_ approach and succeeded immediately with this W5170M Venus card vBIOS.
+
+His notes revealed this mapping and these functions (IDA just use numbers to identify different functions found in the compiled code) from this compiled code VenusEG2.efi (on the left hand side you see the values found from the Apple vBIOS versions and on the right hand side the new target value found from the working legacy vBIOS 
+
+senseids
+`0x06 -> 0x03`
+`0x01 -> 0x04`
+`0x02 -> 0x01`
+`0x05 -> 0x02`
+
+HotPlugIDs
+`5 -> 3`
+`1 -> 4`
+`2 -> 1`
+`3 -> 2`
+
+txmit
+`0x20 -> 0x12`
+`0x11 -> 0x22`
+`0x12 -> 0x11`
+`0x10 -> 0x21`
+
+enc
+`0x1 -> 0x4`
+`0x2 -> 0x5`
+`0x4 -> 0x2`
+`0x0 -> 0x3`
+
+Where and what to change?
+
+`sub_16E90 (enc)`
+`sub_17160 (txmit & enc)`
+`sub_17570 (txmit)`
+`sub_1A340 (HotPlugID-1)`
+`sub_1C5E0 (HotPlugID-1)`
+`sub_1C640 (senseid)`
+`sub_1C7F0 (txmit)`
+`sub_1CA90 (txmit & HotPlugID-1)`
+
+Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool or Hex Fiend. One would have to compress the result in the same way as shown on the Constructing page before. 
+
+`./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_adj_.rom`
+
+After replacing the former `M370-2820-EG2_.rom` part from `W5170M-EG2.rom` the one gets finally a [W5170M-EG2_adj.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/W5170M-EG2_adj.rom) which will offer a perfectly working EFI Boot picker on an iMac with a EG2 modded firmware.
+ 
