@@ -62,7 +62,7 @@ sub_1CA90 (txmit & HotPlugID-1)
 Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool (it has a hex view, too). Search using the IDA View-A tab for the function and the location and source value to change, select with the cursor the line containing the source value, then switch into the IDA Hex View to find the hex address of the location, change the value. Do not forget to save your work!
 
 Example: 
-The first listed `enc` change `1 -> 4` in function `sub_16E90` becomes a `01` -> `04` in the Hex Fiend at address `0x16EFE`. The function named `sub_16E90` starts at hex address `0x16E90`.
+The first listed `enc` change `1 -> 4` in function `sub_16E90` becomes a `01` -> `04` at the hex address `0x16EFE`. The function named `sub_16E90` simply starts at hex address `0x16E90`.
 
 Select the location within the source View-A of IDA which includes an assembler command like `mov al, 01`. When switching from View-A to Hex View you will notice to find the cursor selecting more than a single byte, it is the full hex representation `B0 01` of the command `mov al, 01` selected above. We do not want to change the mov al command, only the constant moved to this al register from `01` to `04`. In full words, the selection B001 becomes B004.
 
