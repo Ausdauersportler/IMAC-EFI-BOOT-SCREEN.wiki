@@ -56,7 +56,9 @@ sub_1CA90 (txmit & HotPlugID-1)
 Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool or Hex Fiend. One would have to compress the result in the same way as shown on the Constructing page before. 
 
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_adj_.rom` (W5170M)
+
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6825 -p -o M370-2825-EG2_adj_.rom` (M6000)
+
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6821 -p -o M370-2821-EG2_adj_.rom` (M5100)
 
 
