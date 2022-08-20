@@ -1,6 +1,10 @@
 Recently @franetic picked up where @internetzel and I stopped on trying to fix the EG2 backlight problem. Currently most EG2 modded vBIOS enable the EFI boot screen either on an external miniDP connected additional display (visibly, Venus and Polaris) or on the internal LCD, but the backlight remains disabled (Saturn and Tonga). This has been discussed briefly on the limitations page. At the same time the GOP vBIOS versions using OpenCore are able to enable the backlight on OpenCore boot. The EG2 modules (which one may call the Apple GOP) replaces the AMD GOP. So it is pretty clear where to start with modifications.
 
-Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files.
+### Finding locations where changes might be needed
+
+Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. 
+
+### Finding values to be changed
 
 Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsocks_bios_decoder) from legacy parts found in the already published iMac GOP vBIOS versions (target values) and [Apple vBIOS version](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/Venus_XTA--6821.rom) pulled from the IO registry explorer (most likely the new source values set in the EG2 driver found in the firmware of the newer Macs) one can map the values listed above. 
 
@@ -53,7 +57,16 @@ sub_1C7F0 (txmit)
 sub_1CA90 (txmit & HotPlugID-1)
 ```
 
-Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool (it has a hex view, too) or Hex Fiend. Personally I prefer to open a working copy in Hex Fiend and search in the IDA View-A tab for the function and the location and source value to change, then switch into the IDA Hex View to find the hex address of the location, and finally switch to the Hex Fiend to look up this particular hex address and change the double byte value  there. A change like `5->2` becomes a `05` -> `02` in the Hex Fiend...
+### Editing the EG2 modules
+
+Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool (it has a hex view, too). Search using the IDA View-A tab for the function and the location and source value to change, select with the cursor the line containing the source value, then switch into the IDA Hex View to find the hex address of the location, change the value. Do not forget to save your work!
+
+Example: 
+The first listed `enc` change `1 -> 4` in function `sub_16E90` becomes a `01` -> `04` in the Hex Fiend at address `0x16EFE`. The function named `sub_16E90` starts at hex address `0x16E90`.
+
+Select the location within the source View-A of IDA which includes an assembler command like `mov al, 01`. When switching from View-A to Hex View you will notice to find the cursor selecting more than a single byte, it is the full hex representation `B0 01` of the command `mov al, 01` selected above. We do not want to change the mov al command, only the constant moved to this al register from `01` to `04`. In full words, the selection B001 becomes B004.
+
+### Finishing the EG2 rom parts 
 
 One would have to compress the result in the same way as shown on the Constructing page before. 
 
@@ -62,7 +75,6 @@ One would have to compress the result in the same way as shown on the Constructi
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6825 -p -o M370-2825-EG2_adj_.rom` (M6000)
 
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6821 -p -o M370-2821-EG2_adj_.rom` (M5100)
-
 
 After replacing the former `M370-2820-EG2_.rom` part from `W5170M-EG2.rom` the one gets finally a [W5170M-EG2_adj.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/W5170M-EG2_adj.rom) which will offer a perfectly working EFI Boot picker on an 2009-2011 iMac using the [EG2 modded firmware]( https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-414?post=29073783#post-29073783).
  
