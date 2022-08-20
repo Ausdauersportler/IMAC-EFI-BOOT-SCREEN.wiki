@@ -53,7 +53,9 @@ sub_1C7F0 (txmit)
 sub_1CA90 (txmit & HotPlugID-1)
 ```
 
-Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool or Hex Fiend. One would have to compress the result in the same way as shown on the Constructing page before. 
+Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`. Now change the values listed above one by one in the `M370_adj.efi` file using the IDA tool (it has a hex view, too) or Hex Fiend. Personally I prefer to open a working copy in Hex Fiend and search in the IDA View-A tab for the function and the location and source value to change, then switch into the IDA Hex View to find the hex address of the location, and finally switch to the Hex Fiend to look up this particular hex address and change the double byte value  there. A change like `5->2` becomes a `05` -> `02` in the Hex Fiend...
+
+One would have to compress the result in the same way as shown on the Constructing page before. 
 
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o M370-2820-EG2_adj_.rom` (W5170M)
 
