@@ -62,5 +62,5 @@ Duplicate the `M370.efi` file we constructed before and rename it `M370_adj.efi`
 `./EfiRom -ec M370_adj.efi -l 0x30000 -f 0x1002 -i 0x6821 -p -o M370-2821-EG2_adj_.rom` (M5100)
 
 
-After replacing the former `M370-2820-EG2_.rom` part from `W5170M-EG2.rom` the one gets finally a [W5170M-EG2_adj.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/W5170M-EG2_adj.rom) which will offer a perfectly working EFI Boot picker on an iMac with a EG2 modded firmware.
+After replacing the former `M370-2820-EG2_.rom` part from `W5170M-EG2.rom` the one gets finally a [W5170M-EG2_adj.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/W5170M-EG2_adj.rom) which will offer a perfectly working EFI Boot picker on an 2009-2011 iMac using the [EG2 modded firmware]( https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-414?post=29073783#post-29073783).
  
