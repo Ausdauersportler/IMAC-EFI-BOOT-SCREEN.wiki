@@ -14,9 +14,9 @@ Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. Whi
 
 ### LCD backlight and connector settings
 
-But there are more limitations with the EFI and EG2 BIOS versions. Currently we are no able to change the output channel of the EFI boot picker. Some versions offer an invisible boot picker (on the main internal LCD, but the backlight will not be switched on), some a visible one only on an external display connected via display port and a few on the internal main LCD. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler.
+But there are more limitations with the EFI and EG2 BIOS versions based on the stock modules we fetched from the iMac/Macbook firmware. Some versions offer only an invisible boot picker (on the main internal LCD, but the backlight will not be switched on), some a visible one only on an external display connected via display port and a few on the internal main LCD. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler like IDA64. 
 
-The Venus based cards M5100, M6000, and W5170M show the EFI boot picker on an external display, only. You need to press alt/option on boot to force the EFI boot picker on the external screen, otherwise normal booting goes on and when OpenCore has been installed the external display shows the OC boot picker (if enabled in the OpenCore config.plist).
+The Venus based cards M5100, M6000, and W5170M show the EFI boot picker on an external display, only. You need to press alt/option on boot to force the EFI boot picker on the external screen, otherwise normal booting goes on and when OpenCore has been installed the external display shows the OC boot picker (if enabled in the OpenCore config.plist). Check this [page](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableBacklight) how to solve this issue with Venus based cards.
 
 The Saturn and Amethyst based cards M6100, W6170M, W7170M, and S7100X use the internal LCD of the iMac (but do not enable the backlight) on boot for the EFI picker. So booting happens in the dark, but of course one can force the EFI boot picker to work by pressing alt/option on boot and one can try to use it blindly. This is still better in some cases than no boot selection at all. At least there is a hardware wire-mod known to enable the internal LCD (connecting the constant 3V from the power supply to the PWM input of the inverter board using a simple switch). 
 
@@ -26,4 +26,6 @@ This way the EFI boot screen becomes visible with constant illumination, if the 
 
 The Baffin and Ellesmere based cards W4130, W4150, W4170, RX480, and WX7100 enable the internal LCD on boot if either an external display has been connected or a miniDP emulator stick has been plugged in. This comes close to the original EFI boot picker functionality.
 
-I have not tested any of the BIOS versions with Windows, so it may work, or not. 
+### Windows support
+
+I have not tested any of the EG2 vBIOS versions with Windows, so it may work, or not. 
