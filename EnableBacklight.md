@@ -1,14 +1,16 @@
 Recently @franetic picked up where @internetzel and I stopped on trying to fix the EG2 backlight problem. Currently most EG2 modded vBIOS enable the EFI boot screen either on an external miniDP connected additional display (visibly, Venus and Polaris) or on the internal LCD, but the backlight remains disabled (Saturn and Tonga). This has been discussed briefly on the limitations page. At the same time the GOP vBIOS versions using OpenCore are able to enable the backlight on OpenCore boot. The EG2 modules (which one may call the Apple GOP) replaces the AMD GOP. So it is pretty clear where to start with modifications.
 
-### Finding locations where changes might be needed
-
-Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. 
-
 ### Finding values to be changed
 
 Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsocks_bios_decoder) from legacy parts found in the already published iMac GOP vBIOS versions (target values) and [Apple vBIOS version](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/Venus_XTA--6821.rom) pulled from the IO registry explorer (most likely the new source values set in the EG2 driver found in the firmware of the newer Macs) one can map the values listed above. 
 
+### Finding locations where changes might be needed
+
+Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. This is a brute force method: You already know values of for example txmit to look up in the binary code like 0x10, 0x11, 0x20, 0x21. All settings are set of all four (sometimes six) connectors defined. You will find loops or switch  alike statements running of an index variable with values of 0x100, 0x200, 0x300, 0x400 (with address the first four connectors). Whenever you find such loops/switch statements setting constants to the same variable within a function you have probably found a place to look at and change values according to the mapping below.
+
 Unfortunately there are 8 functions and more than 20 locations scattered all over the vBIOS. Our first attempt failed because of the combinatorial explosion when testing each mod or subset of all mods separately. @franetic used a more direct _change everything at once_ approach and succeeded immediately with this W5170M Venus card vBIOS.
+
+### Mapping 
 
 His notes revealed the mappings and functions (IDA just use numbers to identify different functions) from the compiled code M370.efi. On the left hand side you see the values found from the Apple vBIOS versions and on the right hand side the new target value found in the working legacy vBIOS. The same M370.efi module can be used with the M5100, M6000, M4000, and the W5170M as in this particular case. The mapping differs only slightly for the M4000 card, but both mappings are working for all cards in the same way. This tells me we already modified more locations as really necessary. Since only two ports are really used (eDP for internal LCD and one DP for the single working miniDP connector) most likely the third and fourth mapping does not need to be changed at all.
 
