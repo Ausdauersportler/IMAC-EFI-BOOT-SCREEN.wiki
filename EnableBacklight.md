@@ -6,7 +6,9 @@ Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsock
 
 ### Finding locations where changes might be needed
 
-Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values like `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. This is a brute force method: You already know values of for example txmit to look up in the binary code like 0x10, 0x11, 0x20, 0x21. All settings are set of all four (sometimes six) connectors defined. You will find loops or switch  alike statements running of an index variable with values of 0x100, 0x200, 0x300, 0x400 (with address the first four connectors). Whenever you find such loops/switch statements setting constants to the same variable within a function you have probably found a place to look at and change values according to the mapping below.
+Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values of variables called `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. 
+
+This is a brute force method: You already know (possible) values of txmit to look up in the binary code like 0x10, 0x11, 0x20, 0x21. All variables are tied to the four connectors defined in the vBIOS. You will find loops or switch alike statements running using an index variable with values of 0x100, 0x200, 0x300, 0x400 (these address the first four connectors). Whenever you find such loops/switch statements setting constants to the same variable within a function you have probably found a place to look at and change values according to the mapping below.
 
 Unfortunately there are 8 functions and more than 20 locations scattered all over the vBIOS. Our first attempt failed because of the combinatorial explosion when testing each mod or subset of all mods separately. @franetic used a more direct _change everything at once_ approach and succeeded immediately with this W5170M Venus card vBIOS.
 
