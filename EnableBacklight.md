@@ -8,6 +8,8 @@ Another way to find the source values might be checking the EG2 modules with a H
 
 ![M370 (Venus) source values](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/M370-Tables.png)
 
+You will find similar tables within all other EG2 modules for every AMD GPU family listed. The tables found there are a perfect match with the values extracted from the legacy vBIOS fetched in a complex way from the ioreg variable `ATY,bin_image`. Since there are no BIOS chips on modern Macs we assume this legacy vBIOS will be constructed dynamically from these tables and other Mac firmware modules. 
+
 ### Finding locations where changes might be needed
 
 Using a disassembler ([IDA64](https://hex-rays.com/ida-free/)) he was able to spot a lot of locations within the `M370.efi` were values of variables called `enc`, `txmit`, `hotplugID`, and `senseID` are set within the EG2 modules we pulled from Apple firmware files. 
