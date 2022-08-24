@@ -6,7 +6,7 @@ Comparing the outputs of both bios decoder tools (radeon_bios_decode and redsock
 
 Another way to find the source values might be checking the EG2 modules with a Hex editor. Searching for the text string `siuga.c` lead us nearly to the very end of the module, but out of the blue we found a table containing all source values ordered from connector 1 to 4 downwards:
 
-![M370 (Venus) source values](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/hot-wire-pwm-EG.jpg)
+![M370 (Venus) source values](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/M370-Tables.png)
 
 ### Finding locations where changes might be needed
 
