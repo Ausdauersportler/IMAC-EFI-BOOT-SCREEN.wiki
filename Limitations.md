@@ -22,10 +22,34 @@ The Saturn and Amethyst based cards M6100, W6170M, W7170M, and S7100X use the in
 
 ![Amethyst and Saturn wire-mod](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/hot-wire-pwm-EG.jpg)
 
-This way the EFI boot screen becomes visible with constant illumination, if the user wants to have a working brightness control one has to switch back to normal wiring after macOS boot has been completed and drivers took over control of the hardware.
+This way the EFI boot screen becomes visible with constant illumination, if the user wants to have a working brightness control one has to switch back to normal wiring after macOS boot has been completed and drivers took over control of the hardware. 
+
+@dfranetic developed a little PCB which is connected between the system board and backlight module which does the wire-mod in fully automatic mode.
 
 The Baffin and Ellesmere based cards W4130, W4150, W4170, RX480, and WX7100 enable the internal LCD on boot if either an external display has been connected or a miniDP emulator stick has been plugged in. This comes close to the original EFI boot picker functionality.
 
-### Windows support
+### Windows 10 UEFI support
 
-I have not tested any of the EG2 vBIOS versions with Windows, so it may work, or not. 
+Thanks to @Nick[D]vB, who pointed out how to get Windows working with EG2 vBIOS, I can describe the short solution here available for UEFI Windows installations:
+
+Simply add the AMDGOP.efi to the Drivers folder of your OpenCore installation. Add an entry within the config.plist to the OpenCore UEFI/Drivers section next to OpenCanopy and friends and finally set the value to true of the already existing variable named ReconnectGraphicsOnConnect. The config.plist would partially look like this, here the AMDGOP.efi entry in UEFI/Drivers
+
+```
+                        <dict>
+                                <key>Arguments</key>
+                                <string></string>
+                                <key>Comment</key>
+                                <string></string>
+                                <key>Enabled</key>
+                                <true/>
+                                <key>Path</key>
+                                <string>AMDGOP.efi</string>
+                        </dict>
+```
+and for the ReconnectGraphicsOnConnect entry in the UEFI/Output section
+```
+                        <key>ReconnectGraphicsOnConnect</key>
+                        <true/>
+```
+
+Unfortunately OpenCore has a small bug, when entering the EFI picker and selecting OpenCore the first time to boot the internal LCD becomes black. Just press enter to select the preselected boot option and wait until macOS has booted. On every subsequent boot the Bootscreen will work as expected. The sync problems with external display in macOS will have a come back, too.
