@@ -20,5 +20,8 @@
 * [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Constructing) 
 * [EnableBacklight](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableBacklight) 
 
+## Hardware
+* [PCB to enable backlight on EFI boot](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Add-on-PCB)
+
 ## Open Projects
 * [Projects](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Projects) 
