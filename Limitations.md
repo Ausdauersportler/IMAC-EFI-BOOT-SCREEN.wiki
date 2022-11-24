@@ -54,4 +54,4 @@ and for the ReconnectGraphicsOnConnect entry in the UEFI/Output section
 
 Unfortunately OpenCore has a small bug, when entering the EFI picker and selecting OpenCore the first time to boot the internal LCD becomes black. Just press enter to select the preselected boot option and wait until macOS has booted. On every subsequent boot the Bootscreen will work as expected. The sync problems with external display in macOS will have a come back, too.
 
-Unfortunately no RX480_EG2 version allow to install the Windows 10 drivers, the subsystem IDs had to be modified to make the EFI picker working. Experts may be able to install the correct driver manually by editing the corresponding INF files. Post on MR if you have success.
+Unfortunately no RX480_EG2 version let the AMD tools install the Windows 10 drivers. The subsystem IDs had to be modified within the legacy part to make the EFI picker working. Deleting the subsystem IDs from the EG2 driver made the EFI picker working, but now Windows comes up with the famous error 43. Experts may be able to install the correct driver manually by editing the corresponding INF files. Post on MR if you have success.
