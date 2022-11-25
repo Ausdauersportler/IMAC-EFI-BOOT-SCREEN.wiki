@@ -6,6 +6,8 @@ The usable address space for all AMD vBIOS modifications is limited (to my knowl
 
 ### iMac12,1 and iMac12,2 problems
 
+#### All GCN1-3 cards incompatible
+
 No listed Venus, Saturn or Amethyst/Tonga card work in the iMac12,x systems properly regardless which BIOS version (GOP or EG2 or EFI) will be used. So problems are not related to the GOP, the EG2, OpenCore or to the more recent macOS systems. All problems can be detected using a simple legacy vBIOS running natively supported High Sierra.
 
 Saturn and Tonga cards are of type MXM-B and will fit physically only in the big 27" models. Additionally the TDP of those cards is 75W minimum, input can only be supplied by the 310W 27" PSU, heat output can only be guaranteed by the bigger iMac12,2 MXM-B heat sink in conjunction with bigger space to get the hot air out of the closed system. 
@@ -15,6 +17,8 @@ Only the MXM-A Venus cards are a fit for the iMac12,1 21.5" model, showing the s
 We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. Currently no real fixes have been found. In comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we are currently unable to spot the differences in hardware architecture or firmware programming responsible for this weird behavior. 
 
 You can have short periods in time with any of those problems, either a new PRAM reset or just by accident system crashes on boot, again. It can be a race condition on sleep and power down which confuses the system. 
+
+#### GCN4 VER1.0 cards incompatible
 
 Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to resolve this no post issue, currently no workaround has been found. Only Ellesmere Ver 1.1 WX7100 works perfectly in iMac12,2 systems.
 
