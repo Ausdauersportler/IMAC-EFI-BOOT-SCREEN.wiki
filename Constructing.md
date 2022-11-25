@@ -77,11 +77,9 @@ B. The second method give you the full functionality, but comes at the cost of g
 For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
 
 1. First update the firmware of your iMac to the [known latest version](https://eclecticlight.co/2018/10/31/which-efi-firmware-should-your-mac-be-using-version-3/). This version 3 of an ongoing series of posts contain the latest versions for the Apple systems we can modify. Apple stopped with updates when High Sierra went out of software support. So you can easily update your iMac firmware by installing High Sierra on an internal disk an apply all available Apple software updates to High Sierra, possibly the last security update from Summer 2020 will finally do the job. 
-2. Now save the most recent firmware using the Romtool app.
+2. Now save the most recent firmware using the [GRML Flash utility](https://github.com/Ausdauersportler/GRML-FLASH) (using flashrom sofwtare). If you follow the guide found on this tool you can also enable software writing (using flashrom) in case you plan to apply more firmware modifications.
 3. Create a copy of the firmware file and keep the unmodified original file. Apply the modifications as described in the video to the copy. 
-4. Write the modified firmware back to the system board using a CH341A clip programmer. 
-
-Apple shut down the software BIOS flashing capability in most Apple Mac systems to fix a security hole.
+4. Write the modified firmware back to the system board using a CH341A clip programmer (at least the first write needs a hardware programmer). Apple shut down the software BIOS flashing capability in most Apple Mac systems to fix a security hole.
 
 After installing the W5170M card, flashing the newly EG2 BIOS to the card, the iMac should show an EFI Boot Screen on an external display when pressing alt/option on boot.
 
