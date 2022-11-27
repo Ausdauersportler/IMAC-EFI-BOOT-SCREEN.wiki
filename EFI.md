@@ -22,12 +22,11 @@ You may come back here to check it when the detailed construction page becomes t
 
 ### File naming Scheme
 
-To avoid any confusion and to be able to keep track of all modifications I used this naming scheme during the development. In total one will created five versions of the BIOS for a single AMDGPU card, in detail named:
+To avoid any confusion when preparing all modifications this naming scheme will be used during the development. We will create several versions of the BIOS for a single AMDGPU card, in detail named like this:
 
-1. Original file: `AMDGPU-ORIG.rom` or `AMDGPU.rom` 
-2. GOP added file: `AMDGPU-GOP.rom` (may be identical to the first one)
-3. iMac connector table modded file: `AMDGPU-iMac.rom` some times still `AMDGPU-GOP.rom` (sorry!)
-4. EG2 modded file: `AMDGPU-EG2.rom`(functionality still depends on OpenCore or iMac firmware modification)
-5. EFI modded file: `AMDGPU-EFI.rom` (fully standalone EFI modded rom, may have still limitations)
-6. EG2 modded file with adjustments to enable backlight: `AMDGPU-EG2_adj.rom` (functionality still depends on OpenCore or iMac firmware modification)
-7. EFI modded file with adjustments to enable backlight: `AMDGPU-EFI_adj.rom` (fully standalone EFI modded rom, Saturn und Tonga have still limitations)
+1. `AMDGPU-ORIG.rom` or `AMDGPU.rom` (Original file, can already contain a GOP)
+2. `AMDGPU-GOP.rom` (GOP added, iMac connector table modded file)
+3. `AMDGPU-EG2.rom`(GOP replaced by EG2:  needs on OpenCore or iMac firmware modification)
+4. `AMDGPU-EFI.rom` (EFI modded file: fully standalone EFI modded rom, no iMac firmware mod needed)
+5. `AMDGPU-EG2_adj.rom` (EG2 modded file : needs OpenCore or iMac firmware modification)
+6. `AMDGPU-EFI_adj.rom` (fully standalone EFI modded rom with adjustments to enable backlight on boot)
