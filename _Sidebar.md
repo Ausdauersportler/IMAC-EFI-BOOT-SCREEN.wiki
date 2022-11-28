@@ -8,7 +8,7 @@
 * [Overview](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Overview) 
 
 ## Tools
-* [Tools and Resources][(https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Tools](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Tools-and-Resources)) 
+* [Tools and Resources](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Tools-and-Resources)
 * [OpenCore](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/OpenCore) 
 
 ## The Fundamentals
