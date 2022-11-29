@@ -66,4 +66,13 @@ Unfortunately OpenCore has a small bug, when entering the EFI picker and selecti
 
 After the initial AMD driver installation any EG2 vBIOS will come up with the error 43. The only know cure is to apply this [driver signature patch](https://www.monitortests.com/forum/Thread-AMD-ATI-Pixel-Clock-Patcher). You need to download the tool and rename it according to the post to `atikmdag-patcher-bios.exe`, run it with administrator rights, this way it will patch out the BIOS signature check only. After a reboot I experienced accelerated Windows for the very first time using this card. 
 
-Unfortunately no RX480_EG2 version let the AMD tools install the Windows 10 drivers. The subsystem IDs had to be modified within the legacy part to make the EFI picker working. Deleting the subsystem IDs from the EG2 driver made the EFI picker working, but now Windows comes up with the famous error 43. Experts may be able to install the correct driver manually by editing the corresponding INF files. Post on MR if you have success.
+### AMD cards without Windows support
+
+Unfortunately no RX480_EG2 version let the AMD tools install the Windows 10 drivers. The subsystem IDs had to be modified within the legacy part to make the EFI picker working. Deleting the subsystem IDs from the EG2 driver made the EFI picker working, but now Windows comes up with the famous error 43. Experts may be able to install the correct driver manually by editing the corresponding INF files. Post on MR if you have success. 
+
+WX7100 support is not clear - have not tested it
+
+### Windows legacy support (DVD installation from EFI boot screen)
+
+Have not tested any legacy installation myself. The limitations mentioned in the previous section will apply to legacy support, too. To enable this feature you have to patch the Apple BootCamp software to allow Windows 10 installation on an old iMac or you use OCLP and the iMacPro1,1 SMBIOS and use BootCamp from an OpenCore booted macOS. This is purely speculation. Never did this before.
+
