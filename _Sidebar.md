@@ -4,6 +4,7 @@
 ## Limitations
 * [Limitations](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Limitations) 
 * [Bugs](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Bugs)
+* [Features](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Features)
 
 ## Getting started
 * [Overview](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Overview) 
