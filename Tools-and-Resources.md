@@ -28,6 +28,7 @@ can be used to extract and decompress GOP or CoreEG2 EFI drivers from a VBIOS fi
 14. [Ghidra Disassembler EBC extension](https://github.com/meromwolff/Ghidra-EFI-Byte-Code-Processor)
 15. [IDA Disassembler ](https://hex-rays.com/ida-free/) can be used to dissemble and analyze x32/64 efi code. 
 16. [NAVI version of radeon_bios_decode](https://github.com/internetzel/radeon_bios_decode)
+17. [Anorak Windows AMD CRC checker](https://github.com/AnorakTech/Anoraks-AMD-VBIOS-CRC-checker)
 
 Other great resources:
 
