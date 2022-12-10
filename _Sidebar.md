@@ -15,6 +15,7 @@
 
 ## The Fundamentals
 * [Legacy BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Legacy-BIOS)
+* [ObjectInfo Analysis Navi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/ObjectInfoNavi)
 * [GOP BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GOP) 
 * [EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EFI) 
 
