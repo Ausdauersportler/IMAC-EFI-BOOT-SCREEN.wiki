@@ -29,11 +29,13 @@ data_table  0000c530  #16  (Object_Info/Object_Header):
   NOTE: Data part see radeonhd
 
   0000:  ATOM_COMMON_TABLE_HEADER sHeader                    :
-    0000:  USHORT usStructureSize                              = 0x00a8     (168)
-    0002:  UCHAR ucTableFormatRevision                         = 0x01       (1)
-    0003:  UCHAR ucTableContentRevision                        = 0x04       (4)
+  0000:  USHORT usStructureSize                              = 0x00a8     (168)
+  0002:  UCHAR ucTableFormatRevision                         = 0x01       (1)
+  0003:  UCHAR ucTableContentRevision                        = 0x04       (4)
+
   0004:  USHORT usDeviceSupport                              = 0x0e88     (3720)
   0006:  USHORT usConnectorObjectTableOffset                 = 0x0005     (5)
+
   0008:  USHORT usRouterObjectTableOffset                    = 0x3113     (12563)
   000a:  USHORT usEncoderObjectTableOffset                   = 0x0058     (88)
   000c:  USHORT usProtectionObjectTableOffset                = 0x2221     (8737)
@@ -46,13 +48,13 @@ The complete [struture](https://github.com/torvalds/linux/blob/master/drivers/gp
 
 The 4 byte [header](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L200) decode length of the table in bytes (`A800` = `0x00A` = `168d` bytes) and next two bytes `0104` are ucTableFormatRevision  `0x01` and ucTableContentRevision `0x04`.
 
-The next two byte are 880e and encode the device support 880E 0x0E88 of all connectors defines later, bits are described in this [list](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3152). Next two bytes decode [number of connector]( 0500 = 0x0005 = 5d. 
+The next two byte are `880e` and encode the device support `880E` `0x0E88` of all connectors defines later, bits are described in this [list](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3152). Next two bytes decode the number of connectors in the vBIOS, here `0500` = `0x0005` = `5d`.
 
-Now follow 5 chunks of 16 bytes describing each of the five [connectors](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L931), in particular
+Now follow 5 (# of connectors) chunks of 16 bytes describing each of the five [connectors](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L931), in particular
 
 `13315800212200008500000008000000`
 
-Using the C struct atom_display_object_path_v2  we can easily decode these 16 Byte into
+Using the C struct atom_display_object_path_v2 or the upper printout from `atomdis` we can easily decode these 16 Byte into
 
 ```
 1331  uint16_t display_objid; //Connector Object ID or Misc Object ID
