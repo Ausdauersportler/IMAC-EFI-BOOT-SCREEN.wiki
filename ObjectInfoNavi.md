@@ -83,7 +83,7 @@ The first structure is `01049100` and decodes to
 
 The second structure is `02040200` and decodes to 
 
-`02040200` -  `02` struture type, `04` structure length in byte, content `0200` (this is `0x0020` the I2C ID of the first connector)
+`02040200` -  `02` struture type, `04` structure length in byte, content `0200` (this is `0x0020` the pin ID and plugin state of the first connector)
 
 (Typ 02 = [ATOM_HPD_INT_RECORD_TYPE](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L758
 ))
