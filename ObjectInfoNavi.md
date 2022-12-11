@@ -44,7 +44,7 @@ data_table  0000c530  #16  (Object_Info/Object_Header):
   Total data structure size:  0010
 ```
 
-The complete [struture](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3994) has been described in the Linux header files.
+The complete [structure](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3994) has been described in the Linux header files. Just follow the link. During the follow description we have added links to the very same header file at particular line numbers were crucial information can be found.
 
 The 4 byte [header](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L200) decode length of the table in bytes (`A800` = `0x00A` = `168d` bytes) and next two bytes `0104` are ucTableFormatRevision  `0x01` and ucTableContentRevision `0x04`.
 
