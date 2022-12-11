@@ -1,6 +1,6 @@
 ## Description and analysis of data table
 
-Using the atomdis tool we can extract the ObjInfo data table from the RX5500XT original video BIOS. 
+Using the atomdis tool we can extract the ObjInfo data table from the RX5500XT original video BIOS. It prints the contents and even the information about the most important variables we want to examine and modify.
 
 ```
 atomdis RX5500XT.rom d 16
