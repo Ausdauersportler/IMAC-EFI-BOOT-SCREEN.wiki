@@ -48,7 +48,9 @@ The complete [structure](https://github.com/torvalds/linux/blob/master/drivers/g
 
 The 4 byte [header](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L200) decode length of the table in bytes (`A800` = `0x00A` = `168d` bytes) and next two bytes `0104` are ucTableFormatRevision  `0x01` and ucTableContentRevision `0x04`.
 
-The next two byte are `880e` and encode the device support `880E` `0x0E88` of all connectors defines later, bits are described in this [list](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3152). Next two bytes decode the number of connectors in the vBIOS, here `0500` = `0x0005` = `5d`.
+The next two byte are `880e` and encode the device support `880e` `0x0e88` of all connectors defines later, bits are described in this [list](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3152). We needed to change this value to `0x0e8a` or `8a0e` - this sets basically bit #1 to 1 (LCD1 support).
+
+Next two bytes decode the number of connectors in the vBIOS, here `0500` = `0x0005` = `5d`. This will remain unchanged.
 
 Now follow 5 (# of connectors) chunks of 16 bytes describing each of the five [connectors](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L931), in particular
 
@@ -115,7 +117,7 @@ If you take the complete 16 byte description of the second connector you get thi
   
 `1432 6100 1E21 0000 8C00 0000 0200 0000` (modification eDP)
 
-This was all we needed to change at the very end!
+This was in addition to the usDeviceSupport value adjustment all we needed to change at the very end!
 
 ## Injecting the vBIOS using OpenCore
 
