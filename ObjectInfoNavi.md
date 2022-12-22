@@ -179,7 +179,7 @@ FF010494000204050003040200230602
 0000FF14060F000000FF
 ```
 
-finally we though we would have to add the PWM frequency of 13.000 Hz used by the iMac in an another data table named LCD_INFO. The process to fetch, alter and reinsert is always the same and needs ATOMTableResize to fix the checksum after each change.
+finally we thought we would have to add the PWM frequency of 13.000 Hz used by the iMac in an another data table named LCD_INFO. The process to fetch, alter and reinsert is always the same and needs ATOMTableResize to fix the checksum after each change.
 
 The PWM frequency would be located at absolute position 36d, and coded to `C832` = `0x32C8` = `13000d` Hz - the [number](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L622) has to be used in Hertz.
 
@@ -202,5 +202,5 @@ The absolute position of 36d depends on table analysis, again. The table header 
 
 Final reminder:
 
-After making changes to your vBIOS use ATOMTableResize to included the modified tables and fix the checksum. Thereafter you can get the first 64k using Hex Fiend, again. Do not just alter the vBIOS using the editor. You iMac will ignore the injected vBIOS!
+After making changes to your vBIOS use ATOMTableResize to included the modified tables and fix the checksum. Thereafter you can get the first 64k using Hex Fiend, again. Do not just alter the vBIOS using the editor. Your iMac will ignore the injected vBIOS!
 
