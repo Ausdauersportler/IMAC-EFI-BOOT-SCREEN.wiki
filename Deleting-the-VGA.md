@@ -22,6 +22,9 @@ Basically the image length (counted in blocks of 512 byte, here 0x79) is stored 
 
 In addition to the contents of the directories (aka `Data Table` and `Command Table`) weh have to change both Image Size/Length entries and the directory addresses, too. The math remains always similar. 
 
+Before I describe the process in more detail her the resulting modified header after stripping the VGA part. In the green box you will find the start of the Command Table at 0x376. Image Length/Size and table addresses have been adjusted.
+
+
 ---
 
 German language personal doc
