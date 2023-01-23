@@ -17,8 +17,8 @@
 * [Legacy BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Legacy-BIOS)
 * [ObjectInfo Analysis Navi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/ObjectInfoNavi)
 * [GOP BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GOP) 
-* [EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EFI) 
-* [EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableGop) 
+* [Apple EG2 EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EFI) 
+* [EnableGOP EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableGop) 
 
 ## Constructing an EFI vBIOS (W5170M)
 * [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Constructing) 
