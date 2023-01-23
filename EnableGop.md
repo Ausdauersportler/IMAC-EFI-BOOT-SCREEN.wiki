@@ -24,7 +24,7 @@ Now you have a first file containing both EnableGop and GOP glued together.
 
 You simply need to copy (command+C) the contents and move the cursor to the beginning of the GOP part in the second file and insert (command+V).
 
-Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 and others) have data at fixed addresses after the first `0x100000` bytes. You cannot simply move these contents by inserting more drivers into the first `0x100000` bytes without breaking the functionality of the vBIOS at all. Inserting some data in the beginning and deleting some bytes at the very end would not work. We need to make sure all changes happen within the first 128k, only!
+Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 and others) have data at fixed addresses after the first `0x20000` bytes. You cannot simply move these contents by inserting more drivers into the first `0x20000` bytes without breaking the functionality of the vBIOS at all. Inserting some data in the beginning and deleting some bytes at the very end would not work. We need to make sure all changes happen within the first 128k, only!
 
 Although this driver was created using OpenCore code you do not need to use OpenCore after flashing a PC (MXM or PC) card with a modified vBIOS. You can still run supported macOS versions natively or boot Windows installed in legacy mode.
 
