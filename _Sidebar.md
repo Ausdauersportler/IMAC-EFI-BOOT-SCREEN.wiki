@@ -23,6 +23,7 @@
 ## Constructing an EFI vBIOS (W5170M)
 * [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Constructing) 
 * [EnableBacklight](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableBacklight) 
+* [Deleting the VGA part](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Deleting-the-VGA)
 
 ## Hardware
 * [PCB to enable backlight on EFI boot](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Add-on-PCB)
