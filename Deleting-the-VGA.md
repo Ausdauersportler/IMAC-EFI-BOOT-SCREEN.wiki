@@ -1,14 +1,16 @@
-Before starting this we should do some basic math. If the to be added driver has an image lenght of 24 both legacy and GOP part together cannot occupy more than 256-24=232 block a 512 bytes. The W5170M GOP BIOS used here as an example has an image length of 115 (legacy) and 121 (GOP) which gives us a free space of 16 - not enough to keep the new driver.
+Before starting this we should do some basic math. All what matters here is the sum of all image length values of all parts. The size available is exactly 128K or 256 blocks of 512 byte each. 
 
-Historically each legacy video BIOS contains a VGA driver not longer used by any modern OS for more than a decade now. In 2010 AMD started a development to replace the legacy video BIOS completely, but during the next decade the newly developed GOP vBIOS still read contents from ATOM tables with the legacy video BIOS.
+Assume the new to be added driver has an image lenght of 24, both legacy and GOP part together cannot occupy more than 256-24=232 blocks a 512 bytes. The W5170M GOP BIOS used here as an example has an image length of 115 (legacy) and 121 (GOP) which gives us a free space of 20 - not enough to add the new driver. Some work to do!
 
-So we cannot delete the complete legacy part, but we can cut out the VGA part. Luckily this VGA part is stored in a single big binary blob right after the PCIR header of the legacy part and in front of the ATOM data and command tables. These tables in turn use two little directories with absolute addresses to find the contents of each (data and command) table. Again the ATOMDIS tool is a valuable resource to read those directories. Confusingly the directories are named code and data table and refer to a number of code and data organized in tables, too. The directory is a table to tables...
+Historically each legacy video BIOS contains a VGA driver not longer used by any modern OS for more than a decade now. In 2010 AMD started a development to replace the legacy video BIOS completely, but during the next decade the newly developed GOP vBIOS still read contents from ATOM tables with the legacy video BIOS. Same is valid here on MacPro5,1 and iMac11,x and iMac12,x systems.
 
-If we cut a fixed number N of bytes from the legacy part we would need to do some hex calculations and subtract this number N from each absolute address found in the directories and rewrite the newly calculated addresses. 
+So we cannot delete the complete legacy part, but we can cut out the VGA part. Luckily this VGA part is stored in a single big binary blob right after the PCIR header of the legacy part and in front of the ATOM data and command tables. These tables in turn use two little directories with absolute addresses to find the contents of each (data and command) table. Again the ATOMDIS tool is a valuable resource to read those directories. Confusingly the directories are named code and data table and refer to a number of code and data organized in tables, too. The directory is a table of tables...
 
-The PCIR header and the VGA part may have different sizes in each AMD vBIOS so we cannot do the work only once, we have to adjust each AMD vBIOS family/version separately. Fortunately we can use the same modified legacy part at least for similar cards like the WX4130/WX4150/WX4170 and another modification for both the W6150M/W6170M. The cutting process has only to be done once per AMD graphics card. 
+If we cut a fixed number N of bytes from the legacy part we would need to do some hex calculation and subtract this number N from each absolute address found in the directories and rewrite the newly calculated addresses. 
 
-Since I do no expect any new AMD vBIOS updates for cards released from 2012-2017 (GCN 1-4) there is no need to redo it, again. We thought about developing a tool doing this automatically, ATOMDIS will already provide all functionality to read and parse the legacy vBIOS. Since it is a change once and forget process a re-usable program is not really necessary once we modded all vBIOS versions (and we did it at least for the AMD MXM cards). 
+The PCIR header and the VGA part may have different sizes in each AMD vBIOS so we cannot do the work only once for all AMD cards, we have to adjust each AMD vBIOS family/version separately. Fortunately we can use the same modified legacy part at least for similar cards like the WX4130/WX4150/WX4170 and another modification for both the W6150M/W6170M. The cutting process has only to be done once per AMD graphics card. 
+
+Since I do no expect any new AMD vBIOS updates for cards released from 2012-2017 (GCN 1-4) there is no need to redo it, again. We planned originally to develop a tool doing this automatically, ATOMDIS already provides all functionality to read and parse the legacy vBIOS. Since it is a change once and forget process a re-usable program is not really necessary once we modded all vBIOS versions (and we did it at least for the AMD MXM cards). 
 
 Some thoughts before starting the cutting process. All vBIOS parts are 512 byte aligned (0x200). The image size of each vBIOS part is given in block numbers - each block has 512 bytes. So cutting a multiple of 512 bytes would keep the alignment in place, would make it simple to change this image size by just subtracting the number of blocks deleted, and finally would also make the address math much more easy. 
 
@@ -296,6 +298,8 @@ Data Tables:
 
 Final step, most important one: 
 
-Since we changed the legacy part the checksum will be wrong. Luckily the Java tool ATOMTableResize will load the result of our work and by pressing <fix and save everything> we will get a newly calculated checksum. Of course one can use every other known tool to calculate AMD video BIOS checksums and fix it manually using Hex Fiend. The checksum is saved at address 0x21.
+Since we changed the legacy part the checksum will be wrong. Luckily the Java tool ATOMTableResize will load the result of our work and by pressing `fix and save everything` button we will get a newly calculated checksum.
+
+Of course one can use every other known tool to calculate AMD video BIOS checksums and fix it manually using Hex Fiend. The checksum is saved at absolute address 0x21.
 
 Any questions?
