@@ -87,4 +87,6 @@ C. The third solution would have been to add the EDIDParser_x64_.rom and CoreEG2
 
 ### Getting around the 128k (0x20000) size limitation (not really)
 
-This is the most difficult part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. 
+This is the most difficult part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. This recipe can be found on the page named [Deleting the VGA](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Deleting-the-VGA).
+
+
