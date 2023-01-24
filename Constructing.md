@@ -6,13 +6,15 @@ Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY 
 
 ![Finding the Apple video BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/UEFITool-NE.png)
 
-Select the PE32 image section and right click `Extract Body`, the section will be safe with extension efi. We are ready to go. Load the [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/VenusEG2.efi) into the hex editor Hex Fiend.
+Select the PE32 image section and right click `Extract Body`, the section will be saved with extension efi. I have already done this and prepared a file for this card and uploaded it in advance. Download the [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/VenusEG2.efi), save it and open it in the hex editor Hex Fiend.
 
-Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and get `ATY,RamenParent`, the frame buffer is called Ramen. To avoid any changes in size just select a five letter code like `AMDFB` and make it to `ATY,AMDFBParent`. There may be more hits where the original Apple frame buffer name `Ramen` is used, now search for strings starting with `ATY,Ramen` and replace with `ATY,AMDFB`. In this particular case it will be only a single other occurence. Now rename the file to [M370.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370.efi) and save it.
+Now find frame buffer name and change if with fantasy name to force the usage of the generic radeon framebuffer, which honors the connector information we changed in the original BIOS in the OBJ_INFO module. Search for text `Parent` and find in this particular case `ATY,RamenParent`, the frame buffer is called Ramen. 
+
+To avoid any changes in size just select a five letter code like `AMDFB` and change it to `ATY,AMDFBParent`. There may be more hits where the original Apple frame buffer name `Ramen` is used, now search for strings starting with `ATY,Ramen` and replace with `ATY,AMDFB`. In this case it will be only a single other occurence. Now rename the file to M370.efi and save it locally, or download [M370.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370.efi) from this repository.
 
 ![Changing the frame buffer name](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/Ramen.png)
 
-The list of supported device IDs of this software are right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly. If your device ID is missing there you can change one existing entry with your cards ID. This will work only, if the card belongs to the same family. A prominent example is the M4000 (Venus `682D`). To make if work with the very same module modified here just exchange the listed `682B` with `682D`!
+The list of supported device IDs of this driver software is right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly. If your device ID is missing there you can change one existing entry with your cards ID. This will work only, if the card belongs to the same AMD dGPU family. A prominent example is the M4000 (Venus `682D`). To make if work with the very same module modified here just exchange the listed `682B` with `682D`!
 
 After some investigation [Nick [D]vB](https://forums.macrumors.com/threads/boot-menus-for-graphics-output-protocol-amd-only-see-page-13.2089181/post-27483593) found out the iMac17,1 versions of the [EDIDParser_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/EDIDParser_x64.efi) and [CoreEG2_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/CoreEG2_x64.efi) will work in an optimal way while other versions failed. These modules can be re-used in all EFI BIOS. Files are added to the repository instead of describing the extraction from the iMac17,1 firmware in detail. It follows the same scheme as just described from a different source file.
 
@@ -24,13 +26,13 @@ The GOP part is a compressed version of a similar EFI module, we want to replace
 
 This call creates a file named `M370-2820-EG2_.rom` with device-id `0x6820` and vendor-id `0x1002 `. The "-p" argument makes EfiRom create a PCI 2.3 header instead of a PCI 3.0 header. This resulting [file](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/M370-2820-EG2_.rom) can be used to replace the GOP part using the hex editor, again.
 
-You can convert the other two EFI modules into compressed BIOS code in the very same way (and any other EFI module), i.e.:
+While the upper driver is specific to a certain AMD dGPU family, the other two modules will be used in general for all EFI vBIOS versions to be generated in the same form. You can convert the other two EFI modules into compressed BIOS code in the same way (and any other EFI module), i.e.:
 
 `./EfiRom -ec EDIDParser_x64.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o EDIDParser_x64_.rom`
 
 `./EfiRom -ec CoreEG2_x64.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o CoreEG2_x64_.rom`
 
-When needing this BIOS code for different AMD GPU with a different device-id just change it the in command line or edit the output file. In fact the only difference after running `EfiRom` within the output file is the device-id entry within the BIOS PCI Data Structure (aka body). One can easily spot and change it using Hex Fiend. Since it is not in the legacy part no checksum adjustment is needed.
+When needing this BIOS code for different AMD GPU with a different device-id just change the device-id the in command line or edit the output file in Hex Fiend. In fact the only difference after running `EfiRom` within the output file is the device-id entry within the BIOS PCI Data Structure (aka body). One can easily spot and change it using Hex Fiend. Since it is not in the legacy part no checksum adjustment is needed.
 
 ### Replace the GOP with the newly created EG2 part using Hex Fiend
 
