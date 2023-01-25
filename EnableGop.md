@@ -4,29 +4,29 @@ This driver will enable the native boot picker when pressing the ALT/OPTION key.
 
 Any additional driver added to the vBIOS - regardless how small it may be - can always collide with the 128k limit (AMD vBIOS, only). In general the legacy vBIOS and the UEFI2 GOP driver are roughly of 64K size each, there is not much space left. 
 
-To overcome this limitation [Internetzel](https://github.com/internetzel) developed a method to strip the (ancient und unused) VGA part out of the legacy vBIOS saving approximately 30-40K of space, enough to add either the CoreEG2 and EDIDParser modules to realize and an Apple EG2 based EFI vBIOS or the newly developed much smaller [EnableGop](https://github.com/mikebeaton/OpenCorePkg/tree/enable-gop/Staging/EnableGop) driver. 
+To overcome this limitation [Internetzel](https://github.com/internetzel) developed a method to strip the (ancient und unused) VGA part out of the legacy vBIOS saving approximately 30-40K of space, enough to add either the CoreEG2 and EDIDParser modules to realize an Apple EG2 based EFI vBIOS or the newly developed much smaller [EnableGop](https://github.com/mikebeaton/OpenCorePkg/tree/enable-gop/Staging/EnableGop) driver. 
 
 The new EnableGop.efi driver needs to be compressed in the same way as the other modules using the Efirom tool (assuming here we have the W5170M with device-id `0x6820`):
 
 `./EfiRom -ec EnableGop.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o EnableGop-2820_.rom`
 
-This rom fragment has to be included right in between legacy and GOP part. EfiRom automatically add some padding bytes to create a resulting file with a size of a multiple of 256 (needed for alignment). The manual process using the hex editor would be
+This rom fragment has to be included right in between legacy and GOP part. EfiRom automatically add some padding bytes to create a resulting file with a size of a multiple of 512 byte (needed for alignment). The manual process using the hex editor would be
 
-1. Create the EnableGop-XXXX.rom file for your particular AMD device-ID
-2. Open this first file in Hex editor
+1. Create the EnableGop-XXXX_.rom file for your particular AMD device-ID
+2. Open this file in Hex editor
 3. Open the iMac enabled GOP vBIOS (OBJ_INFO adjusted to recognized the main LCD as an internal display) in Hex editor (second file)
-4. Copy manually the GOP from this file including the `0xFF` padding bytes and paste it at the end after in EnableGop part 
+4. Copy manually the GOP from this file including the `0xFF` padding bytes and insert it into the first file behind the EnableGop part.
 
-Now you have a first file containing both EnableGop and GOP glued together. 
+Now you have a modified first file containing both EnableGop and GOP glued together. 
 
 5. Change the mode in the original iMac GOP vBIOS (second file) to overwrite
-6. Copy the complete EnableGop+GOP contents from the first file to replace the GOP within the second file
+6. Copy the complete EnableGop+GOP contents from the first file to overwrite the GOP within the second file
 
-You simply need to copy (command+C) the contents and move the cursor to the beginning of the GOP part in the second file and insert (command+V).
+You simply need to copy (command+C) the contents of the first file and move the cursor to the beginning of the GOP part in the second file and insert (command+V) - it will overwrite.
 
-Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 and others) have data at fixed addresses after the first `0x20000` bytes. You cannot simply move these contents by inserting more drivers into the first `0x20000` bytes without breaking the functionality of the vBIOS at all. Inserting some data in the beginning and deleting some bytes at the very end would not work. We need to make sure all changes happen within the first 128k, only!
+Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 and others) have data at fixed addresses after the first `0x20000` bytes. You cannot simply move these contents by inserting more drivers into the first `0x20000` bytes without breaking the functionality of the vBIOS at all. Inserting some data in the beginning and deleting some bytes at the very end would not work. We need to make sure all changes happen within the first 128k, only! Therefore copying this first 0x20000 bytes out and do the changes on the copy has proven to be less error prone.
 
 Although this driver was created using OpenCore code you do not need to use OpenCore after flashing a PC (MXM or PC) card with a modified vBIOS. You can still run supported macOS versions natively or boot Windows installed in legacy mode.
 
-We did not test each and every card, iMac and macOS or Windows installation, but early tests are really promising.
+We did not test each and every card yet, iMac and macOS or Windows installation, but early tests are really, really promising.
 
