@@ -115,7 +115,7 @@ If you take the complete 16 byte description of the second connector you get thi
 
 `1332 6100 1E21 0000 8C00 0000 8000 0000` (original DP)
   
-`1432 6100 1E21 0000 8C00 0000 0200 0000` (modification eDP)
+`1432 6100 1E21 0000 8C00 0000 0200 0000` (modified to eDP)
 
 This was in addition to the usDeviceSupport value adjustment all we needed to change at the very end!
 
