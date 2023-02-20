@@ -30,5 +30,6 @@ Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 a
 
 Although this driver was created using OpenCore code you do not need to use OpenCore after flashing a PC (MXM or PC) card with a modified vBIOS. You can still run supported macOS versions natively or boot Windows installed in legacy mode.
 
-We did not test each and every card yet, iMac and macOS or Windows installation, but early tests are really, really promising.
+We tested meanwhile every AMD MXM card available and listed on this page and five different MacPro5,1 cards (RX560, RX570, RX580, RX590 and Vega). All cards worked from the start without any issues.
+
 
