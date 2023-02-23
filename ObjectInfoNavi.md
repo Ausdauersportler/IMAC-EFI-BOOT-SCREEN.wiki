@@ -46,7 +46,7 @@ data_table  0000c530  #16  (Object_Info/Object_Header):
 
 The complete [structure](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3994) has been described in the Linux header files. Just follow the link. During the follow description we have added links to the very same header file at particular line numbers were crucial information can be found.
 
-The 4 byte [header](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L200) decode length of the table in bytes (`A800` = `0x00A` = `168d` bytes) and next two bytes `0104` are ucTableFormatRevision  `0x01` and ucTableContentRevision `0x04`.
+The 4 byte [header](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L200) decode length of the table in bytes (`A800` becomes (endian) to `0x00A8` = `168d` bytes) and next two bytes `0104` are ucTableFormatRevision  `0x01` and ucTableContentRevision `0x04`.
 
 The next two byte are `880e` and encode the device support `880e` `0x0e88` of all connectors defines later, bits are described in this [list](https://github.com/torvalds/linux/blob/master/drivers/gpu/drm/radeon/atombios.h#L3152). We needed to change this value to `0x0e8a` or `8a0e` - this sets basically bit #1 to 1 (LCD1 support).
 
