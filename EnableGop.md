@@ -19,14 +19,14 @@ The manual process using the Hex Fiend editor would be
 1. Create the EnableGop-XXXX_.rom file for your particular AMD device-ID
 2. Open this file in Hex editor Hex Fiend using the TCL template published here. You will find the so called `Last Image Indicator` marked with this template. It has the value of `0x80` - change it to `0x00` - this step is important since the EnableGop module will be located in between the legacy and GOP part, so it is not the last image and should not be marked as  the last image available.
 3. Open the iMac enabled GOP vBIOS (OBJ_INFO adjusted to recognized the main LCD as an internal display) in Hex editor (second file)
-4. Copy manually the GOP from this file including the `0xFF` padding bytes and insert it into the first file behind the EnableGop part. If you cannot identify which padding bytes need to be added just to some basic math: The Image Size of the GOP part given times 512 is the number of bytes to be copied. 
+4. Copy manually the GOP from this file including the `0xFF` padding bytes and insert it into the first file behind the EnableGop part. If you cannot identify which padding bytes need to be added just to some basic math: The Image Size of the GOP part given times 512 is the number of bytes to be copied. The GOP part start with bytes `AA55` - every valid AMD video BIOS fragment starts with these values and it is called ROM signature. How to find this spot in the large file? Use the left pane and search for Rom Signature of the GOP part and click with the curser onto it, the file contents will move on to the very same location. The first part is the legacy part, the second the GOP.
 
 Now you have a modified first file containing both EnableGop and GOP glued together. If you check the `Last Image Indicator` values you may notice the GOP part still has the value of `0x80`. This is correct since it is the last image.
 
 5. Change the mode in the original iMac GOP vBIOS (second file) to overwrite
 6. Copy the complete EnableGop+GOP contents from the first file to overwrite the GOP within the second file
 
-You simply need to copy (command+C) the contents of the first file and move the cursor to the beginning of the GOP part in the second file and insert (command+V) - it will overwrite.
+You simply need to copy (command+C) the contents of the first file and move the cursor to the beginning of the GOP part in the second file and insert (command+V) - it will overwrite. 
 
 Why this complex process? Some vBIOS versions (RX5500XT, S7100X, RX480, WX7100 and others) have data at fixed addresses after the first `0x20000` bytes. You cannot simply move these contents by inserting more drivers into the first `0x20000` bytes without breaking the functionality of the vBIOS at all. Inserting some data in the beginning and deleting some bytes at the very end would not work. We need to make sure all changes happen within the first 128k, only! Therefore copying this first 0x20000 bytes out and do the changes on the copy has proven to be less error prone.
 
