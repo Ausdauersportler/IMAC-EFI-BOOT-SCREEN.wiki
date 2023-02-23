@@ -1,6 +1,6 @@
 You may have noticed neither this repository nor the OC development and surely not the world is spinning around the needs of MacPro users. So you need the ability of abstraction - all AMD vBIOS versions are build following the same rules and modding an iMac MXM card AMD vBIOS follows the very same recipe as modding an PC card vBIOS. You need to start with the vBIOS found on the card. I has to be a GOP vBIOS. 
 
-Recently [Mike Beaton](https://github.com/mikebeaton) developed an EFI driver named [EnableGop](https://github.com/mikebeaton/OpenCorePkg/tree/enable-gop/Staging/EnableGop) based on OpenCore code. Initially it was planned to include this driver into MacPro5,1 firmware, but it turned out to be much more easy and user friendly to include the driver into the vBIOS itself and so we convinced him to spend some more time on adjusting this driver to work in iMacs, too. 
+Recently [Mike Beaton](https://github.com/mikebeaton) developed an EFI driver named [EnableGop](https://forums.macrumors.com/threads/pre-opencore-gop-support-for-efi-era-imacs-and-mac-pros.2378942/post-31924217) based on OpenCore code. Initially it was planned to include this driver into MacPro5,1 firmware, but it turned out to be much more easy and user friendly to include the driver into the vBIOS itself and so we convinced him to spend some more time on adjusting this driver to work in iMacs, too. 
 
 This driver will enable the native boot picker when pressing the ALT/OPTION key.
 
