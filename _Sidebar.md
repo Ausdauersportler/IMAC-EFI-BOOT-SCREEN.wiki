@@ -19,6 +19,8 @@
 * [GOP BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GOP) 
 * [Apple EG2 EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EFI) 
 * [EnableGOP EFI BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableGop) 
+* [LVDS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/LVDS) 
+
 
 ## Constructing an EFI vBIOS (W5170M)
 * [Constructing](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Constructing) 
