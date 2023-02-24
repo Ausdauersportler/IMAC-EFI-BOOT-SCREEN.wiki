@@ -10,9 +10,11 @@ There are three approaches possible:
 2. adjust WhateverGreen (at the connector patch engine in there) to do this conversion automatically
 3. using the stock WhateverGreen and a connector patch in the OpenCore config.plist 
 
-Before I describe what can be learned from the former two possible solutions I just describe the final solution. Install OpenCore through OCLP with all debug flags enabled, boot macOS using an external display (DP connected) and grab the WhateverGreen debug log. There you find all connectors as read from the vBIOS:
+Before I describe what can be learned from the former two possible solutions I just outline the latter approach offering working solution. 
 
-One within macOS the  WhateverGreen debug log revealed the connector info:
+Since macOS drops the (unknown) LVDS connectors we had to change the definition from `16` to `0E` - this broke unfortunately backlight support on the internal display. Using an external (DP connected) display we could boot into macOS and install OpenCore through OCLP with all debug flags enabled. Rebooting through OC debug into macOS using again the external display (DP connected) we could now grab the WhateverGreen debug log with all six connectors shown as defined within the vBIOS:
+
+The  WhateverGreen debug log revealed this connector info:
 
 ```
 con: @ (DBG) 0 is type 00000002 (LVDS) flags 00000040 feat 0009 pri 0000 txmit 02 enc 05 hotplug 04 sense 04
@@ -48,7 +50,7 @@ and you get this (not base64 encoded) both for the connector patch and count of 
 <data>06000000</data>
 ```
 
-Put this into OpenCore to define `connector-count` (here 6) and `connectors` properties, reverted to the original vBIOS with 16 and let OC do the 16->0E conversion on the fly while macOS was running! 
+Put this into OpenCore to define `connector-count` (here 6) and `connectors` properties, reverted to the original vBIOS with 16 as LVDS connector definition and let OC do the 16->0E conversion on the fly while macOS was running! 
 
 After Xcode insertion you can open the config.plist using a normal text editor and you will discover the base64 conversion result. These four lines below can used via copy and paste into the plist using a normal text editor. 
 
