@@ -154,8 +154,10 @@ After Xcode insertion you can open the config.plist using a normal text editor a
 
 After adding these lines into the DeviceProperties section side by side to the CAIL settings already provided by OCLP the iMac happily booted macOS High Sierra and later Monterey with full metal graphics acceleration support, fully working internal and external display, brightness control, DRM support.
 
-Unfortunately after a sleep wake cycle the macOS drivers take over completely an surprises us with the same pale while milky screen. Behind a virtual for the display is perfectly visible, even colors are detectable. So it is not a color depth problem. An help is greatly appreciated to identify the root cause of this effect!
+Unfortunately after a sleep wake cycle the macOS drivers take over completely and surprises us with the same pale while milky screen. Behind a virtual fog the display is perfectly visible, even colors are detectable. So it is not a color depth problem. An help is greatly appreciated to identify the root cause of this effect!
 
-Uploaded the M4000 and the potentially also working M5100 (red Dell only) versions. You can create LVDS versions for the AMD M5100, HP W5170M or M6000 replacing the `Object_Info` module with the one you will find in the LVDS M5100 or M4000 versions.
+Using these cards in the iMac9,1 early 2009 24" works quite similar, unfortunately you get the pale while milky screen from the start even on the OC boot picker screen. Only an external display is working normally. Since OCLP does not provide support for MXM modded iMac9,1 you need to add the following entries to the `boot-args` manually `radpg=15 -wegtree agdpmod=pikera` - otherwise no screen output on macOS.
+
+Uploaded the M4000 and the also working M5100 (red Dell only) versions. You can create LVDS versions for the HP W5170M or M6000 replacing the `Object_Info` module with the one you will find in the LVDS M5100 or M4000 versions.
 
 
