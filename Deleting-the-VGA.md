@@ -16,7 +16,7 @@ Since I do no expect any new AMD vBIOS updates for cards released from 2012-2017
 
 Some thoughts before starting the cutting process. All vBIOS parts are 512 byte aligned (0x200). The image size of each vBIOS part is given in block numbers - each block has 512 bytes. So cutting a multiple of 512 bytes would keep the alignment in place, would make it simple to change this image size by just subtracting the number of blocks deleted, and finally would also make the address math much more easy. 
 
-Each address contains two byte stored in reverse order (endian). The lower byte comes counting the multiples of one comes first, the higher counting the multiples of 256 at second place. If we cut exactly a multiple of 512 we would just have to correct this second address byte. (Additionally the remaining fragments of the VGA part can be happily ignored but you can manually overwrite these bytes with 0x00 - I did this to have a more clean view on the result.)
+Each address contains two bytes stored in reverse order (endian). If we cut exactly a multiple of 512 we would just have to correct this second address byte. Additionally the remaining fragments of the VGA part can be happily ignored but you can manually overwrite these bytes with 0x00 - I did this to have a more clean view on the result.
 
 To maintain the structure of data potentially stored in larger vBIOS chips beyond the 128k limit we would have to fill the first 128K bytes with padding information (`0x00` bytes) of he same length as we just cut from the VGA part. Basically all changes to an AMD vBIOS have to made within the first 128k without moving the latter part (if there is one).
 
@@ -297,6 +297,8 @@ Data Tables:
   0020:   1578  Len 0148  Rev 03:01  (VoltageObjectInfo/VRAM_GPIO_DetectionInfo)
   0021:   -                          (PowerSourceInfo)
 ```
+
+Note: atomdis does not show all data tables. At least the W7170 and S7100X vBIOS version had a data table 0x22 - it's address has to be adjusted, too. A simple check of complete success will be finishing the next and final step. If ATOMTableResize refuses to load the modified vBIOS file you likely missed this hidden table.
 
 Final step, most important one: 
 
