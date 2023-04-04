@@ -170,5 +170,9 @@ Uploaded finalized versions of M4000 and M5100 (red Dell only) vBIOS. You can cr
 
 Although the published vBIOS include the EnableGop driver the EFI boot screen is limited to iMac10,1. You need to install OpenCore via OCLP on the iMac9,1 to enable an emulated boot picker. In any case these Venus cards need OpenCore to boot macOS due to the CAIL issue.
 
-The W5170M causes SMBUS conflicts in the iMac9,1 - you need to desolder the two little resistors as shown in this picture (all rights reserved by @dfranetic).
+The W5170M causes SMBUS conflicts in the iMac9,1 - you need to desolder the two little resistors as shown in this picture:
+
+![W5170M - fix SMBUS collision by removing resistors](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/W5170M-SMBUS.png)
+
+(all rights reserved by @dfranetic).
 
