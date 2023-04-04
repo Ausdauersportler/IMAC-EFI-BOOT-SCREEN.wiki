@@ -166,4 +166,9 @@ My guess about the LVDS_Info table was correct, @dfranetic and his relentless te
 
 Uploaded finalized versions of M4000 and M5100 (red Dell only) vBIOS. You can create LVDS versions for the HP W5170M or M6000 replacing the `Object_Info` module and the LVDS_Info module with the one you will find in the LVDS M5100 or M4000 versions (LVDS folder). 
 
+### still known issues
+
+Although the published vBIOS include the EnableGop driver the EFI boot screen is limited to iMac10,1. You need to install OpenCore via OCLP on the iMac9,1 to enable an emulated boot picker. In any case these Venus cards need OpenCore to boot macOS due to the CAIL issue.
+
+The W5170M causes SMBUS conflicts in the iMac9,1 - you need to desolder the two little resistors as shown in this picture (all rights reserved by @dfranetic).
 
