@@ -2,7 +2,7 @@ We will step by step construct an EFI BIOS for the W5170M card. This is an AMD V
 
 ### Get the EG2, EDIDParser, and CoreEG2 parts from an suitable Apple Mac (efi module)
 
-Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY (which will occur within the particular module several times, and hopefully only in a single module). Another indicator is the size of approximately 185344 bytes. Some firmware files contain several graphics modules because the corresponding Apple models were offered (BTO) with different graphics options, like the iMac 2014 and 2015 models.
+Use the UEFITool-NE, open the firmware dump and search for the ASCII string ATY (which will occur within the particular module several times, and hopefully only in a single module). Another indicator is the size of approximately 185K bytes. Some firmware files contain several graphics modules because the corresponding Apple models were offered (BTO) with different graphics options, like the iMac 2014 and 2015 models.
 
 ![Finding the Apple video BIOS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/UEFITool-NE.png)
 
@@ -14,7 +14,7 @@ To avoid any changes in size just select a five letter code like `AMDFB` and cha
 
 ![Changing the frame buffer name](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/images/Ramen.png)
 
-The list of supported device IDs of this driver software is right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly. If your device ID is missing there you can change one existing entry with your cards ID. This will work only, if the card belongs to the same AMD dGPU family. A prominent example is the M4000 (Venus `682D`). To make if work with the very same module modified here just exchange the listed `682B` with `682D`!
+The list of supported device IDs of this driver software is right behind the spot you just found when searching for `Parent`, it is `20682168 25682768 23682B68`, here we have to honor the endian and change byte order. We get the list of 6820 6821 6825 6827 6823 682B. The W5170M has the device-id of 6820, which fits perfectly. If your device ID is missing there you can change one existing entry with your cards ID. This will work only, if the card belongs to the same AMD dGPU family. A prominent example is the M4000 (Venus `682D`). To make if work with the very same module modified here just exchange within the file the listed `2B68` with `2D68`!
 
 After some investigation [Nick [D]vB](https://forums.macrumors.com/threads/boot-menus-for-graphics-output-protocol-amd-only-see-page-13.2089181/post-27483593) found out the iMac17,1 versions of the [EDIDParser_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/EDIDParser_x64.efi) and [CoreEG2_x64.efi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/CoreEG2_x64.efi) will work in an optimal way while other versions failed. These modules can be re-used in all EFI BIOS. Files are added to the repository instead of describing the extraction from the iMac17,1 firmware in detail. It follows the same scheme as just described from a different source file.
 
@@ -32,7 +32,7 @@ While the upper driver is specific to a certain AMD dGPU family, the other two m
 
 `./EfiRom -ec CoreEG2_x64.efi -l 0x30000 -f 0x1002 -i 0x6820 -p -o CoreEG2_x64_.rom`
 
-When needing this BIOS code for different AMD GPU with a different device-id just change the device-id the in command line or edit the output file in Hex Fiend. In fact the only difference after running `EfiRom` within the output file is the device-id entry within the BIOS PCI Data Structure (aka body). One can easily spot and change it using Hex Fiend. Since it is not in the legacy part no checksum adjustment is needed.
+When needing this BIOS code for different AMD GPU with a different device-id just change the device-id the in command line or edit the output file in Hex Fiend. In fact the only difference after running `EfiRom` within the output file is the device-id entry within the BIOS PCI Data Structure (aka body). One can easily spot and change it using Hex Fiend. Since this change does not touch the legacy part no checksum adjustment is needed.
 
 ### Replace the GOP with the newly created EG2 part using Hex Fiend
 
