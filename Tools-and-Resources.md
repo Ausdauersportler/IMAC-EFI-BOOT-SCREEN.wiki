@@ -1,7 +1,7 @@
 Used tools and helpful links
 
 1. [ATOMTableResize](https://www.overclock.net/threads/gui-tool-atomtableresize.1686521/)
-Exchange and modify ATOM objects easily, automatically fixing the checksum upon saving - can be used together with "Hex Fiend" by adding the correct path in the file "editor.ini"
+Exchange and modify ATOM objects easily, automatically fixing the checksum upon saving - can be used together with "Hex Fiend" by adding the correct path in the file "editor.ini". Has some known nasty bugs and unfortunately no source code is available to fix it.
 2. [Hex Fiend](https://hexfiend.com/), together with PCI option ROM [template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/Tools/pci_option_rom_aus.tcl.zip) - enhanced version of this [original](https://gist.github.com/al3xtjames/b58f22f12bd4952e08c9f30195cc8de6) post.
 3. [EfiRom](https://github.com/tianocore/edk2) from EDK2
 EfiRom (BaseTools/Source/C/EfiRom) can be compiled for macOS relatively easy.
@@ -29,7 +29,7 @@ can be used to extract and decompress GOP or CoreEG2 EFI drivers from a VBIOS fi
 15. [IDA Disassembler ](https://hex-rays.com/ida-free/) can be used to dissemble and analyze x32/64 efi code. 
 16. [NAVI version of radeon_bios_decode](https://github.com/internetzel/radeon_bios_decode)
 17. [Anorak Windows AMD CRC checker](https://github.com/AnorakTech/Anoraks-AMD-VBIOS-CRC-checker)
-18. [atomtool.py](https://gist.github.com/jfoster/f1a93e017389b0679d573fe988585346) - fixes checksum and allows table changes
+18. [atomtool.py](https://gist.github.com/Ausdauersportler/468736a91f576fe9152452c99c23f241) - fixes checksum and allows table changes, made it python3 compliant and replaced md5 by hashlib call. If your current python installation is different change the first line of the Python script accordingly. 
 
 Other great resources:
 
