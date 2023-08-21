@@ -1,7 +1,7 @@
 Used tools and helpful links
 
 1. [ATOMTableResize](https://www.overclock.net/threads/gui-tool-atomtableresize.1686521/)
-Exchange and modify ATOM objects easily, automatically fixing the checksum upon saving - can be used together with "Hex Fiend" by adding the correct path in the file "editor.ini". Has some known nasty bugs and unfortunately no source code is available to fix it.
+Exchange and modify ATOM objects easily, automatically fixing the checksum upon saving - can be used together with "Hex Fiend" by adding the correct path in the file "editor.ini". Has some known nasty bugs and unfortunately no source code is available to fix it. Use [upload](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/Tools/ATOMTableResize_0.03b4.zip) on this site.
 2. [Hex Fiend](https://hexfiend.com/), together with PCI option ROM [template](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/Tools/pci_option_rom_aus.tcl.zip) - enhanced version of this [original](https://gist.github.com/al3xtjames/b58f22f12bd4952e08c9f30195cc8de6) post.
 3. [EfiRom](https://github.com/tianocore/edk2) from EDK2
 EfiRom (BaseTools/Source/C/EfiRom) can be compiled for macOS relatively easy.
