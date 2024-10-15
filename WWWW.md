@@ -149,7 +149,9 @@ When Apple publishes a new macOS and drops support for older hardware usually dr
 
 ## Working AMD graphics cards
 
-### Support for: iMac9,1 24" and iMac10,1 21,5
+### AMD cards with LVDS support
+
+Support for: iMac9,1 24" and iMac10,1 21,5
 
 All details about LVDS support can be found in this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31995643). Please also read this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31995643) to understand how to setup OpenCore through OLCP in advance to boot macOS properly.
 
@@ -159,19 +161,23 @@ Modern graphics cards like GCN4 generation and later lack hardware support for L
 
 Cards can have different VRAM, please download the version matching your card.
 
-Card | BIOS | Boot Screen | Brightness Control | 21.5/24/MXM | Heat Sink Mod | OGL | MET
--- | -- | -- | -- | -- | -- | -- | --
-Venus family: |   |   |   |   |   |   |  
-AMD M4000 | BIOS | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
-AMD M6000 | BIOS | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1010 | 30
-AMD M5100 | BIOS | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
-AMD W5170M | BIOS | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 30
-AMD M6100 | BIOS | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1300 | 45
-AMD W6170M | BIOS | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1500 | 45
+#### LVDS GPU table
+
+Card | Boot Screen | Brightness Control | 21.5/24/MXM | Heat Sink Mod | OGL | MET
+-- | -- | -- | -- | -- | -- | --
+Venus family: |   |   |   |   |   |  
+AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
+AMD M6000 | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1010 | 30
+AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
+AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 30
+AMD M6100 | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1300 | 45
+AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1500 | 45
 
 The W6170M overheats the iMac9,1 on long Valley or gaming runs. So it is a working option unless you are abusing it. The older C2D CPU limits OpenGL test results while metal results remain the same.
 
-### Support for: iMac10,1 27" - iMac11,1 - iMac11,2 - iMac11,3 only
+### AMD GCN 1-3 cards
+
+Support for: iMac10,1 27" - iMac11,1 - iMac11,2 - iMac11,3 only
 
 This GPU generation is named GCN1-3 and needs macOS 10.8 minimum.
 
@@ -189,25 +195,100 @@ All EG and [EG2](https://forums.macrumors.com/threads/2011-imac-graphics-card-up
 - GOP vBIOS version have problems to work/sync with external displays. sync needs display sleep, press SHIFT+CRTL+EJECT and wake the iMac up again.
 - all MXM-B cards need a heat sink mod with a Dremel
 
-#### GPU table
+#### GCN 1-3 GPU table
 
-Card | INFO | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
--- | -- | -- | -- | -- | -- | -- | --
-Venus family: |   |   |   |   |   |   |  
-AMD M4000 | Info | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
-AMD M6000 | Info | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1010 | 30
-AMD M5100 | Info | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
-AMD W5170M | Info | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 31
-Saturn family: |   |   |   |   |   |   |  
-AMD M6100 | InfoInfo | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1024 | 30
-AMD W6170M | Info | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install | 1805 | 57
-AMD W6150M & E8870 | InfoInfo | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install |   |  
-Tonga family: |   |   |   |   |   |   |  
-AMD W7170M | Info | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe |   |  
-AMD S7100X | InfoInfo | yes (EFI) | no (hw mod needed) | no/yes/B | yes, 3 pipe | 1812 | 86
+Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
+-- | -- | -- | -- | -- | -- | --
+Venus family: |   |   |   |   |   |  
+AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
+AMD M6000 | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1010 | 30
+AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
+AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 31
+Saturn family: |   |   |   |   |   |  
+AMD M6100 | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1024 | 30
+AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install | 1805 | 57
+AMD W6150M & E8870 | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install |   |  
+Tonga family: |   |   |   |   |   |  
+AMD W7170M | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe |   |  
+AMD S7100X | yes (EFI) | no (hw mod needed) | no/yes/B | yes, 3 pipe | 1812 | 86
 
 OGL column: OpenGL performance based on the [Unigine Valley](https://docs.google.com/spreadsheets/d/1-sV4vxvmq30jvjIo3iXxe42LJjv2qRwVtVWCjobhxLI/edit?usp=sharing) score from this [table](https://docs.google.com/spreadsheets/d/1-sV4vxvmq30jvjIo3iXxe42LJjv2qRwVtVWCjobhxLI/edit?usp=sharing).
 
 MET column: Metal performance based on [MetalBench](https://github.com/Alia-Traces/MetalBench/releases/download/v2.0-beta.1/MetalBench_2.0b1.zip) score from the [table](https://docs.google.com/spreadsheets/d/1A7H3O9AMEREvZz1yEOmf5I0L202gJ4TEQZdIioUMzSM/edit?usp=sharing).
 
-Heat Sink Mod AMD MXM-B: Take a look at this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30434959) - and these cards do not fit in smaller 21.5 models
+### AMD GCN4 cards
+
+Support for: iMac10,1 27" - iMac11,1 - iMac11,2 - iMac11,3 - iMac12,1 - iMac 12,2
+
+Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
+-- | -- | -- | -- | -- | -- | --
+AMD WX3200* | yes (OC and EFI) | yes (natively) | yes/yes/A | no, special install | 1753 | 49
+AMD WX4130 ** | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 1805 | 53
+AMD WX4150 ** | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 1805 | 62
+AMD WX4170 ** | yes (EFI) | yes (natively) | no/yes/B | no, special install | 2156 | 73
+AMD RX470 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2700 | 145
+AMD RX480 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2800 | 150
+AMD WX7100 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2949 | 170
+
+OpenGL performance based on the [Unigine Valley](https://docs.google.com/spreadsheets/d/1-sV4vxvmq30jvjIo3iXxe42LJjv2qRwVtVWCjobhxLI/edit?usp=sharing) score from this [table](https://docs.google.com/spreadsheets/d/1-sV4vxvmq30jvjIo3iXxe42LJjv2qRwVtVWCjobhxLI/edit?usp=sharing). T
+MET column: Metal performance based on [MetalBench](https://github.com/Alia-Traces/MetalBench/releases/download/v2.0-beta.1/MetalBench_2.0b1.zip) score from the [table](https://docs.google.com/spreadsheets/d/1A7H3O9AMEREvZz1yEOmf5I0L202gJ4TEQZdIioUMzSM/edit?usp=sharing).
+
+** These AMD cards are much more modern, but more difficult to source. Check the online offers carefully (the differences are explained above). The cards are be [supported](https://dortania.github.io/GPU-Buyers-Guide/modern-gpus/amd-gpu.html#polaris-10-and-20-series) natively with Sierra and later. Latest known working macOS version is currently Monterey. Partial support on Ventura.
+* The AMD WX3200 uses a simple Lexa GPU core, supported by macOS using a spoofing trick. It does not offer VA (needed for FinalCut and DaVince and similar) but DRM support. At a similar price the WX4130 is possibly a better choice. The card is relatively new from 2019.
+
+### AMD RDNA GPU
+
+Support for: iMac10,1 27" - iMac11,1 - iMac11,3 - iMac 12,2
+
+Lately some used RX 5500 XT MXM dGPU models were available in China built for crypto mining back in 2019/2020.
+Additionally Sonnet used different models (MXM non standard size) in their eGPU offerings.
+You find preliminary results with such a [Sonnet RX 5500 XT](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30872439) AMD Navi GPU in iMac11,3. There is also a RX5700XT version of the Sonnet Puck, possibly one can find such a card in a few months cheaply on eBay...
+A full report about the cards from China can be found on the post following the ROM link below in the table.
+
+
+This GPU generation named NAVI need macOS 10.15.5 Catalina minimum.
+
+Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
+-- | -- | -- | -- | -- | -- | --
+RDNA 1: |   |   |   |   |   |  
+RX5700XT | yes (OpenCore) |   | no/yes/A | 3 pipe |   |  
+Navi 14: |   |   |   |   |   |  
+RX5500XT | yes (OpenCore / EFI) | yes (OpenCore / HW) | no/yes/B | absolutely! 3 pipe | 2729 | 233
+
+<span style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(33, 33, 33); color: rgb(33, 33, 33); font-family: Verdana, Arial, sans-serif; font-size: 14px; background-color: rgb(250, 250, 250); float: none; display: inline !important;"></span><br class="Apple-interchange-newline" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><br class="Apple-interchange-newline">Card	INFO	Boot Screen	Brightness Control	21.5/27/MXM	Heat Sink Mod	OGL	MET
+RDNA 1:							
+RX5700XT		yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher))		no/yes/A	3 pipe		
+Navi 14:							
+RX5500XT	[Info](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31815505)	yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher) / EFI)	yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher) / HW)	no/yes/B	absolutely! 3 pipe	2729	233
+The China RX5500XT is the ultimative GPU to be used in iMac12,2 systems. It offers support for at least two external display and highest performance ever measured here.
+
+Valley results were really similar regardless which resolution and quality I picked ( 2560x1440, normal 2455, ultra 2066 ) and (1920x1080 normal 2729, high 2371, ultra 2396). This is surely different from all other cards we ever had tested.
+
+## Which heat sinks can I use?
+
+If you look closely into the GPU tables you will find a row named Heat Sink which indicates both the compatibility with your system (21,5 or 27) and if there is a physical modification using a Dremel needed. Since most people miss this crucial information I decided to collect it and put it here together again:
+
+Heat Sink Type | Thermal Design Power (TDP) | iMac Models (source)
+-- | -- | --
+MXM-A | 35W | used in all supported iMac models
+MXM-B until mid 2010 | 50W | 27 iMac10,1+iMac11,1+iMac11,3
+MXM-B mid 2011 | 75W | only 27 iMac12,2
+
+The MXM3 slot can handle enough current to provide 75W sustained in 27" models. So you can mix and match heat sink and cards between those bigger iMacs.
+
+Solving this riddle from the other side one can list cards in the same TDP range:
+
+Thermal Design Power (TDP) | Card Name
+-- | --
+<= 35W | K1000M, K1100M, K2000M, AMD M4000, K2100M, AMD M5100, AMD W5170M
+35W < TPD < 50W | AMD WX4130, AMD WX4150, AMD WX4170, AMD WX3200, AMD M6000
+= 75W | all other MXM-B cards listed here in the GPU tables
+
+All MXM-A cards will run on MXM-A heat sinks but you will observe higher fan speed needed compared with using the very same card type on a bigger MXM-B heat sink. The bigger the sink the more effective it will dissipate the heat. If you have a bigger sink please use it!
+
+Please note the AMD M6000 and AMD WX4170 are full sized MXM-B cards and will not fit properly into 21.5 iMac models. [@internetzel](https://forums.macrumors.com/members/959462/) reduced the TPD of the RX480 to 67W just because users experienced shut downs in long gaming sessions. The fans cannot remove the heat from the iMac through the small holes in the top and bottom.
+
+One can - of course - drill bigger holes into the bottom (air input) and top (heat exhaust) to avoid this.
+
+BTW:
+Do not place the iMac in front of a south directed windows - the heat of the summer and the sun will do the job even with low load on the card. People living in non moderate climate zones will know what I mean.
