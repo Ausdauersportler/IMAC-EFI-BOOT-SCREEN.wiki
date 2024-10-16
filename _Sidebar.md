@@ -31,6 +31,7 @@
 * [PCB to enable backlight on EFI boot](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Add-on-PCB)
 * [What works with what?](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW)
 * [HP WX4150 and WX3200 modifications](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/A-mod-for-HP-WX4150-and-WX3200-cards%E2%80%8B)
+* [HP WX4170 modifications](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/A-mod-for-the-EEPROM%E2%80%90less-AMD-WX4170-cards%E2%80%8B)
 
 ## Open Projects
 * [Projects](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Projects) 
