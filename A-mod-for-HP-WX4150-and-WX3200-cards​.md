@@ -1,4 +1,4 @@
-(content and post by @dfrantic)
+(content and post by [@franetic](https://github.com/franetic))
  
 Here I'd like to report another successful POST of a modded HP WX4150 card in an iMac12,2 (27' 2011 iMac). I now have two modded HP WX4150 cards happily running in two 27' 2011 machines, reported temperatures are sensible (ie. they are no different from those reported by a machine with a Dell WX4150 built in). I also ran some GPU benchmarks - I did not notice any anomalies after 30 minutes of benchmarking.
 
