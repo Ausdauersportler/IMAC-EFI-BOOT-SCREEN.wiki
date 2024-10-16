@@ -1,14 +1,8 @@
 # What works with what?
 
-After years of suffering with web technology of the last millennia on Mac Rumors I decided to move the documentation post over to this page and give up maintenance there.
+Goal of this page is to provide tools, information, and software to upgrade your iMac using a working metal [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Express_Module) slot GPU opening the gates to most recent macOS versions including Mojave, Catalina, Big Sur, Monterey, Ventura, Sonoma, and Sequoia. 
 
-Goal of this page is to provide tools, information, and software to upgrade your iMac using a working metal [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Express_Module) slot GPU opening the gates to most recent macOS versions including Mojave, Catalina, Big Sur, Monterey, Ventura, Sonoma, and Sequoia. There is information how to repair or revive broken graphics cards, this is out of scope.
-
-This is not really a plug and play solution! You need some macOS / Unix system administration knowledge, the ability to run programs from the Terminal app and some manual skills to assemble your iMac again. If you have not done this before, get some local help in advance and make a complete [plan](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-29967927), get the tools, make notes while reading through this page several times and check the thread! Get a card, wait for another rainy Sunday and start your project and have fun!
-
-It is HIGHLY recommended that you read through this post, open all known issues sections in all spoiler sections below, check the FAQ section before asking questions. Then, reread the information. This forum does not provide internal page links, therefore we have to use the SPOILER tags to force some structure into this long and complex post. Just open the SPOILER sections to discover more information.
-
-Before you post a question please add a signature to your account settings reflecting your machine type, graphics card, and possible even the problem you have. This signature sticks with every post you make and helps other to keep track and understand what is going on. If you do not get an answer you likely ignored to read this docs.
+This is not really a plug and play solution! You need some macOS / Unix system administration knowledge, the ability to run programs from the Terminal app and some manual skills to assemble your iMac again. If you have not done this before, get some local help in advance and make a complete plan, look up the great guides on [iFixit](https://www.ifixit.com/Device/iMac_Intel), get the tools, make notes while reading guides! Get a card, wait for another rainy Sunday and start your project and have fun! 
 
 ## Please read me first!
 
@@ -20,9 +14,9 @@ Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Expr
 
 There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed! (see picture attached to post).
 
-There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high [power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Do not try it and do not ask for support!
+There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high power draw[power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
 
-Nearly all those MXM-B cards need the big three copper pipe MXM-B [heat sink](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-29450971) from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - and all NVIDIA need a heat sink mod with a Dremel (see picture attached to post). A few AMD cards need a different Dremel mod. Check the GPU tables for details.
+Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - the W6170M and M6100 and M61000 needs a small 7mm x7mm heat sink mod with a Dremel. The RX 5500 XT needs a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
 
 #### Q: Which card can be installed in my iMac model and will work properly?
 
@@ -174,6 +168,7 @@ AMD M6100 | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1300 | 45
 AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1500 | 45
 
 The W6170M overheats the iMac9,1 on long Valley or gaming runs. So it is a working option unless you are abusing it. The older C2D CPU limits OpenGL test results while metal results remain the same.
+The W5170M needs this [modification](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/W5170M-modifications).
 
 ### AMD GCN 1-3 cards
 
@@ -189,8 +184,8 @@ All EG and [EG2](https://forums.macrumors.com/threads/2011-imac-graphics-card-up
 - you need OpenCore (OCLP 0.4.0 and later) to setup and run those + cards, no EFI boot picker available
 - check the vBIOS links for more details and compare OCLP generated config.plist with the settings there in case to trouble
 - some cards cause additional SMBUS address problems (W6170M, W5170M), CPU thermal readings are partly broken (hardware issue, needs modding the card)
-- W5170M does not run properly in the iMac11,2 (hardware issue, needs [modding](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-32048220) the card), use Dell M5100 instead
-- no card liste below will run properly in iMac12,2, please do not try unless you want to develop/explore a solution for the NVRAM corruption problems and failing start/reboot/boot problems happening on this machine, sleep and wake is broken using such a card
+- W5170M does not run properly in the iMac11,2 (hardware issue, needs again this [modification](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/W5170M-modifications) of the card), use Dell M5100 instead
+- no card liste below will run properly in 2011 iMac12,x, please do not try unless you want to develop/explore a solution for the NVRAM corruption problems and failing start/reboot/boot problems happening on this machine, sleep and wake is broken using such a card
 - VRAM support may not be complete, we have already created some special versions. So please visually check your own card and read the print on the VRAM chips to get the correct version to flash! Using the wrong vBIOS may brick your card and would need a clip to recover.
 - GOP vBIOS version have problems to work/sync with external displays. sync needs display sleep, press SHIFT+CRTL+EJECT and wake the iMac up again.
 - all MXM-B cards need a heat sink mod with a Dremel
@@ -255,12 +250,7 @@ RX5700XT | yes (OpenCore) |   | no/yes/A | 3 pipe |   |  
 Navi 14: |   |   |   |   |   |  
 RX5500XT | yes (OpenCore / EFI) | yes (OpenCore / HW) | no/yes/B | absolutely! 3 pipe | 2729 | 233
 
-<span style="font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none; caret-color: rgb(33, 33, 33); color: rgb(33, 33, 33); font-family: Verdana, Arial, sans-serif; font-size: 14px; background-color: rgb(250, 250, 250); float: none; display: inline !important;"></span><br class="Apple-interchange-newline" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: none;"><br class="Apple-interchange-newline">Card	INFO	Boot Screen	Brightness Control	21.5/27/MXM	Heat Sink Mod	OGL	MET
-RDNA 1:							
-RX5700XT		yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher))		no/yes/A	3 pipe		
-Navi 14:							
-RX5500XT	[Info](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31815505)	yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher) / EFI)	yes ([OpenCore](https://github.com/dortania/OpenCore-Legacy-Patcher) / HW)	no/yes/B	absolutely! 3 pipe	2729	233
-The China RX5500XT is the ultimative GPU to be used in iMac12,2 systems. It offers support for at least two external display and highest performance ever measured here.
+This RX5500XT is the ultimative GPU to be used in iMac12,2 systems. It offers support for at least two external displays and highest performance ever measured here.
 
 Valley results were really similar regardless which resolution and quality I picked ( 2560x1440, normal 2455, ultra 2066 ) and (1920x1080 normal 2729, high 2371, ultra 2396). This is surely different from all other cards we ever had tested.
 
@@ -286,7 +276,7 @@ Thermal Design Power (TDP) | Card Name
 
 All MXM-A cards will run on MXM-A heat sinks but you will observe higher fan speed needed compared with using the very same card type on a bigger MXM-B heat sink. The bigger the sink the more effective it will dissipate the heat. If you have a bigger sink please use it!
 
-Please note the AMD M6000 and AMD WX4170 are full sized MXM-B cards and will not fit properly into 21.5 iMac models. [@internetzel](https://forums.macrumors.com/members/959462/) reduced the TPD of the RX480 to 67W just because users experienced shut downs in long gaming sessions. The fans cannot remove the heat from the iMac through the small holes in the top and bottom.
+Please note the AMD M6000 and AMD WX4170 are full sized MXM-B cards and will not fit properly into 21.5 iMac models although the power draw is lower than 75W. [@internetzel](https://github.com/internetzel) reduced the TPD of the RX480 to 67W just because users experienced shut downs in long gaming sessions. The fans cannot remove the heat from the iMac through the small holes in the top and bottom.
 
 One can - of course - drill bigger holes into the bottom (air input) and top (heat exhaust) to avoid this.
 
