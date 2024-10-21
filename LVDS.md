@@ -168,7 +168,7 @@ Uploaded finalized versions of M4000 and M5100 (red Dell only) vBIOS. You can cr
 
 ### still known issues
 
-Although the published vBIOS include the EnableGop driver the EFI boot screen is limited to iMac10,1. You need to install OpenCore via OCLP on the iMac9,1 to enable an emulated boot picker. In any case these Venus cards need OpenCore to boot macOS due to the CAIL issue.
+After some EDK exploration I managed to compile a modified version of the EnableGop driver working only on iMac9,1 models. Finally we have EFI Boot screen support for all Apple MXM3 iMacs. In any case these Venus cards need OpenCore to boot even supported versions of macOS due to the CAIL issue.
 
 The W5170M causes SMBUS conflicts in the iMac9,1 - you need to desolder the two little resistors as shown in this picture:
 
