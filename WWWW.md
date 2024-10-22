@@ -12,9 +12,9 @@ Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Expr
 
 #### Q: Which MXM3 card will physically fit into my iMac?
 
-There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed! (see picture attached to post).
+There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed, sometimes you need to ass a copper shim (15mm x 15mm x 0.5-1.0mm thick) to avoid contact/shorts of card and heat sink.
 
-There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high power draw[power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
+There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high[power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
 
 Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - the W6170M and M6100 and M61000 needs a small 7mm x7mm heat sink mod with a Dremel. The RX 5500 XT needs a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
 
@@ -84,17 +84,13 @@ AMD RDNA	no	no	yes	yes	no	yes	no	yes
 
 No! Your iMac model, your budget, your comfort level with doing modifications, your ability to live with unresolved issues, your computing needs, the local market, etc. will determine the card to be used.
 
-#### Q: Where do I get a card?
-
-Unfortunately, this thread cannot help you source cards as there are too many variables involved. Do not post online offers, these are out of date the moment you publish it.
-
 #### Q: Is there a most feature rich card?
 
-There is a feature rich card - the AMD WX4130. But it will work only in eDP (see table below) iMacs without modification using the EFI or GOP vBIOS. Like other GCN4 cards this model offers DRM, 4K HEVC, 4K H.265, VideoToolbox, and native macOS Monterey support. Still usable with patches on Ventura and Sonoma and Sequoia, but YMMV.
+There is a feature rich card - the AMD WX4130. But it will work only in eDP (see table below) iMacs without modification using the EG/EG2 or GOP vBIOS. Like other GCN4 cards this model offers DRM, 4K HEVC, 4K H.265, VideoToolbox, and native macOS Monterey support. Still usable with patches on Ventura and Sonoma and Sequoia, but YMMV.
 
-#### Q: What are the most future proof cards?
+#### Q: What are the mo st future proof cards?
 
-AMD GCN4 and AMD RX 5500 XT cards - the latter lacks Ventura, Sonoma, and Sequoia support with OCLP.
+AMD GCN4 and AMD RX 5500 XT cards - the latter lacks Ventura, Sonoma, and Sequoia support with OCLP. Patching works in principle, unfortunately no internal or external display is working, a total eclipse.
 
 #### Q: Is there a card which will fit in all iMac models?
 
@@ -276,9 +272,6 @@ Thermal Design Power (TDP) | Card Name
 
 All MXM-A cards will run on MXM-A heat sinks but you will observe higher fan speed needed compared with using the very same card type on a bigger MXM-B heat sink. The bigger the sink the more effective it will dissipate the heat. If you have a bigger sink please use it!
 
-Please note the AMD M6000 and AMD WX4170 are full sized MXM-B cards and will not fit properly into 21.5 iMac models although the power draw is lower than 75W. [@internetzel](https://github.com/internetzel) reduced the TPD of the RX480 to 67W just because users experienced shut downs in long gaming sessions. The fans cannot remove the heat from the iMac through the small holes in the top and bottom.
+Please note the AMD M6000 and AMD WX4170 are full sized MXM-B cards and will not fit properly into 21.5 iMac models although the power draw is lower than 75W. [@internetzel](https://github.com/internetzel) reduced the TPD of the RX480 to 67W just because users experienced shut downs in long gaming sessions. The fans cannot remove the heat from the big 27" iMac through the small holes in the top and bottom.
 
 One can - of course - drill bigger holes into the bottom (air input) and top (heat exhaust) to avoid this.
-
-BTW:
-Do not place the iMac in front of a south directed windows - the heat of the summer and the sun will do the job even with low load on the card. People living in non moderate climate zones will know what I mean.
