@@ -42,11 +42,11 @@ This is the most easy exercise we will probably see here within the wiki. First 
 
 Now save the modified file with name [W5170M-EG2.rom](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/main/EG2/W5170M-EG2.rom). You are done with creating an EFI Boot Screen BIOS for this card. 
 
-### Add the EDIDParser and CoreEG2 to OpenCore drivers section or the iMac firmware, in the latter case you the the EFI boot picker functionality on boot by pressing alt/option
+### Testing by adding the EDIDParser and CoreEG2 to OpenCore drivers section
 
 There are two ways to test our newly created BIOS. 
 
-A. You can either add the EFI modules to the driver section of your OpenCore config.plist as shown here:
+You can simply add the EFI modules to the driver section of your OpenCore config.plist as shown here:
 
 ```             
                 <key>Drivers</key>
@@ -74,7 +74,9 @@ A. You can either add the EFI modules to the driver section of your OpenCore con
 
 On boot you will (of course) not be able to force the EFI Boot Screen since both modules are clearly loaded late through OpenCore long after the first disk access and boot disk selection (obviously OpenCore has to reside on the boot disk). But you can check the functionality, the Apple system_profiler should report an EFI BIOS loaded.
 
-B. The second method give you the full functionality, but comes at the cost of great work and a firmware modification. As I wrote before the adoption rate is low, but it works great!
+### Getting the real EFI boot picker functionality on boot by pressing alt/option using an iMac firmware mod
+
+This second method give you the full functionality, but comes at the cost of great work and a firmware modification. As I wrote before the adoption rate is low, but it works great!
 
 For now I will just refer to a post of the guy who (probably found) and published the method. Add the two ffs modules from the EG2 folder as shown in the video of this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-27485731) or follow the not that complex verbal description. 
 
@@ -89,6 +91,8 @@ C. The third solution would have been to add the EDIDParser_x64_.rom and CoreEG2
 
 ### Getting around the 128k (0x20000) size limitation (not really)
 
-This is the most difficult part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. This recipe can be found on the page named [Deleting the VGA](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Deleting-the-VGA).
+In principle you can add all needed firmware modules either to the graphics card firmware or to the iMac/Mac firmware. The modules will be loaded regardless where you save them permanently. Since the iMac firmware modification has no easy software support adding those drivers the the video firmware was the more easy way to follow. But it hit the 128k wall within the graphics firmware, and so we had to make more space.
+
+This is the most difficult (software) part since it needs recalculation of numerous hex addresses within the vBIOS after deleting the VGA support of the legacy part. At the end we got the place to include the other two modules into the first 0x20000 bytes and get an EFI BIOS usable without a firmware modification or OpenCore. This recipe can be found on the page named [Deleting the VGA](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Deleting-the-VGA).
 
 
