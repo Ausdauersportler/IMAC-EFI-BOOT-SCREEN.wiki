@@ -2,7 +2,9 @@
 
 Goal of this page is to provide tools, information, and software to upgrade your iMac using a working metal [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Express_Module) slot GPU opening the gates to most recent macOS versions including Mojave, Catalina, Big Sur, Monterey, Ventura, Sonoma, and Sequoia. 
 
-This is not really a plug and play solution! You need some macOS / Unix system administration knowledge, the ability to run programs from the Terminal app and some manual skills to assemble your iMac again. If you have not done this before, get some local help in advance and make a complete plan, look up the great guides on [iFixit](https://www.ifixit.com/Device/iMac_Intel), get the tools, make notes while reading guides! Get a card, wait for another rainy Sunday and start your project and have fun! 
+This is not really a plug and play solution! You need some macOS / Unix system administration knowledge, the ability to run programs from the terminal app and some manual skills to assemble your iMac again. If you have not done this before, get some local help in advance and make a complete plan, look up the great guides on [iFixit](https://www.ifixit.com/Device/iMac_Intel), get the tools, make notes while reading guides! Get a card, wait for another rainy Sunday and start your project and have fun! 
+
+Most software related changes are included in [OCLP](https://dortania.github.io/OpenCore-Legacy-Patcher/). I tried to add every feature we need with MXM cards in iMacs into this great project. 
 
 ## Please read me first!
 
@@ -14,7 +16,7 @@ Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Expr
 
 There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed, sometimes you need to ass a copper shim (15mm x 15mm x 0.5-1.0mm thick) to avoid contact/shorts of card and heat sink.
 
-There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high[power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
+There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high [power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
 
 Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - the W6170M and M6100 and M61000 needs a small 7mm x7mm heat sink mod with a Dremel. The RX 5500 XT needs a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
 
@@ -31,21 +33,23 @@ AMD GCN 1-3 | yes | yes | yes | yes | yes | yes | no | no
 AMD GCN4 | no | no | yes | yes | yes | yes | yes | yes
 AMD RDNA | no | no | yes | yes | no | yes | no | yes
 
+* NVIDIA (EFI): EFI boot screen support, press alt/option on boot, Windows EFI/UEFI support, only eDP
+* GOP: OpenCore for emulated boot picker (press ESC on boot, not alt/option), Windows UEFI support
+* AMD EG2: EFI Boot screen support with [iMac EG2 firmware modification](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31668342), limited Windows UEFI [support](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Limitations#windows-10-uefi-support)
+* AMD EG: EFI Boot screen using the EnableGop driver enhancing GOP, Windows EFI/UEFI supporNVIDIA (EFI): EFI boot screen support, press alt/option on boot, Windows EFI/UEFI support, only eDP
+* GOP: OpenCore for emulated boot picker (press ESC on bootQ: Which iMac models can be upgraded?
+
 #### Q: Is there is a single optimal card?
 
 No! Your iMac model, your budget, your comfort level with doing modifications, your ability to live with unresolved issues, your computing needs, the local market, etc. will determine the card to be used.
 
-#### Q: Where do I get a card?
-
-Unfortunately, this thread cannot help you source cards as there are too many variables involved. Do not post online offers, these are out of date the moment you publish it.
-
 #### Q: Is there a most feature rich card?
 
-There is a feature rich card - the AMD WX4130. But it will work only in eDP (see table below) iMacs without modification using the EFI or GOP vBIOS. Like other GCN4 cards this model offers DRM, 4K HEVC, 4K H.265, VideoToolbox, and native macOS Monterey support. Still usable with patches on Ventura and Sonoma and Sequoia, but YMMV.
+There is a feature rich card - the AMD WX4130. But it will work only in eDP (see table below) iMacs without any physical modification using the EFI or GOP vBIOS. Like other GCN4 cards this model offers DRM, 4K HEVC, 4K H.265, VideoToolbox, and native macOS Monterey support. Still usable with patches on Ventura and Sonoma and Sequoia, but YMMV. Cannot be used in LVDS iMacs, unless you drive the internal display with a controller board and connect if to the external miniDP connector. Basically you converted the internal screen into an external screen.
 
 #### Q: What are the most future proof cards?
 
-AMD GCN4 and AMD RX 5500 XT cards - the latter lacks Ventura, Sonoma, and Sequoia support with OCLP.
+AMD GCN4 and AMD RX 5500 XT cards - the latter still lacks Ventura, Sonoma, and Sequoia support with OCLP.
 
 #### Q: Is there a card which will fit in all iMac models?
 
@@ -61,61 +65,11 @@ Read through this information carefully in order to choose the best card for you
 
 Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Express_Module) slot can be installed in the iMacs models listed below. Older iMacs have an MXM2 type slot which is incompatible with newer MXMX3 cards.
 
-#### Q: Which MXM3 card will physically fit into my iMac?
-
-There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed! (see picture attached to post).
-
-There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high [power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Do not try it and do not ask for support!
-
-Nearly all those MXM-B cards need the big three copper pipe MXM-B [heat sink](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-29450971) from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - and all NVIDIA need a heat sink mod with a Dremel (see picture attached to post). A few AMD cards need a different Dremel mod. Check the GPU tables for details.
-
-#### Q: Which card can be installed in my iMac model and will work properly?
-
-You will find for every graphics card family a more detailed support table below.
-
-graphics card/iMac model	iMac9,1 24	iMac10,1 21.5	iMac10,1 27	iMac11,1	iMac11,2	iMac11,3	iMac12,1	iMac12,2
-connector type	LVDS	LVDS	eDP	eDP	eDP	eDP	eDP	eDP
-NVIDIA (EFI)	no	no	no	[yes](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31995643)	[yes](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31995643)	yes	yes	yes
-AMD GCN 1-3	yes	yes	yes	yes	yes	yes	[no](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30780910)	[no](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30780910)
-AMD GCN4	no	no	yes	yes	yes	yes	yes	yes
-AMD RDNA	no	no	yes	yes	no	yes	no	yes
-
-#### Q: Is there is a single optimal card?
-
-No! Your iMac model, your budget, your comfort level with doing modifications, your ability to live with unresolved issues, your computing needs, the local market, etc. will determine the card to be used.
-
-#### Q: Is there a most feature rich card?
-
-There is a feature rich card - the AMD WX4130. But it will work only in eDP (see table below) iMacs without modification using the EG/EG2 or GOP vBIOS. Like other GCN4 cards this model offers DRM, 4K HEVC, 4K H.265, VideoToolbox, and native macOS Monterey support. Still usable with patches on Ventura and Sonoma and Sequoia, but YMMV.
-
-#### Q: What are the mo st future proof cards?
-
-AMD GCN4 and AMD RX 5500 XT cards - the latter lacks Ventura, Sonoma, and Sequoia support with OCLP. Patching works in principle, unfortunately no internal or external display is working, a total eclipse.
-
-#### Q: Is there a card which will fit in all iMac models?
-
-No, unfortunately not. Check the table above. No card will run in all iMacs properly regardless which BIOS you have flashed.
-
 #### Q: Are there incompatible combinations of cards an iMacs?
 
 Yes, there are! But there is a most compatible receiver, the iMac11,3 27, which can run literally every card tested, listed, or mentioned on the thread (iMac11,1 is compatibly in the same way). For all other iMacs you have to read and work through this entire page.
 
 Read through this information carefully in order to choose the best card for your needs.
-
-card/system family | iMac9,1 24 | iMac10,1 21.5 | iMac10,1 27 | iMac11,1 | iMac11,2 | iMac11,3 | iMac12,1 | iMac12,2
--- | -- | -- | -- | -- | -- | -- | -- | --
-connector type | LVDS | LVDS | eDP | eDP | eDP | eDP | eDP | eDP
-NVIDIA (EFI) | no | no | no | yes | yes | yes | yes | yes
-AMD (GOP) | yes | yes | yes | yes | yes | yes | yes | yes
-AMD EG2 (EFI) | no | no | no | yes | yes | yes | yes | yes
-AMD EG (EFI) | yes | yes | yes | yes | yes | yes | yes | yes
-
-
-* NVIDIA (EFI): EFI boot screen support, press alt/option on boot, Windows EFI/UEFI support, only eDP
-* GOP: OpenCore for emulated boot picker (press ESC on boot, not alt/option), Windows UEFI support
-* AMD EG2: EFI Boot screen support with [iMac EG2 firmware modification](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31668342), limited Windows UEFI [support](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Limitations#windows-10-uefi-support)
-* AMD EG: EFI Boot screen using the EnableGop driver enhancing GOP, Windows EFI/UEFI supporNVIDIA (EFI): EFI boot screen support, press alt/option on boot, Windows EFI/UEFI support, only eDP
-* GOP: OpenCore for emulated boot picker (press ESC on bootQ: Which iMac models can be upgraded?
 
 #### Q: What does GOP and EFI mean at all?
 
