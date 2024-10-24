@@ -165,6 +165,22 @@ MET column: Metal performance based on [MetalBench](https://github.com/Alia-Trac
 
 Support for: iMac10,1 27" - iMac11,1 - iMac11,2 - iMac11,3 - iMac12,1 - iMac 12,2
 
+#### known issues
+
+- some AMD cards will not POST (Power On Self Test) and will not run in the 27" Mid 2011. This happened with some WX7100 models, all RX480, some HP AMD cards. AMD WX7100 cards with a version number of 1.1 (search for a print on the front side of the card like V1.1 or VER 1.1) will work in all 27" iMac Late 2009- Mid 2011 while the version 1.0 will only run in Late 2009 and Mid 2010.
+
+- all RX470/RX480 cards are version 1.0 only - and do not work in Mid 2011 iMac systems!
+
+- some AMD WX4170 come with a blank EEPROM and are missing a resistor network. [Working models with EEPROM](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-28299212) are scarce. You can add a BIOS chip following this [post](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30100744). It requires soldering skills (ask cell phone repair shops)!
+
+- some AMD WX4130/WX4150/WX3200 need solder mods. There are multiple versions of this card - only the green "Dell" branded versions currently work in every supported iMac model except the iMac11.2. Other cards like the blue HP WX4150/WX3200 both need this [mod](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-29882670) to work in the 2011 iMac12,2 27 inch models. The Dell and HP cards need this additional [mod](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30391527) to work in the iMac11,2 and iMac12,1 21.5 inch models. Check your card before applying any mod.
+
+- GCN4 cards cause a black screen on full boot running High Sierra. There are several work arounds. You can use an additional external display or miniDP emulator dongle connected to the single working port. You can [patch](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30232918) High Sierra or you can enable the OpenCore agpdmod=vit9696 in the boot-args. Unfortunately this setting is not compatible with more recent macOS versions and will break access to external displays. Nevertheless OpenCore is the way to go if you want to used the HEVC and H.264 support, this will be only enabled using OpenCore.
+
+- WX3200 needs device-ID spoofing. OCLP will detect the GPU automatically on the first attempt and spoof the Polaris device-id correctly and automatically. Unfortunately on subsequent runs OCLP fails to distinguish a spoofed WX3200 from a real Polaris dGPU - therefore you need to set Settings->Advanced->Graphics Override to AMD Lexa manually to force the correct detection and build and install OpenCore, again.
+
+- all replacement cards support only one miniDP port in the iMac12,2 for external displays (the one close ot USB ports) while you can use the other one for ThunderBolt dongles and docks (and a 2nd display).
+
 Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
 -- | -- | -- | -- | -- | -- | --
 AMD WX3200* | yes (OC and EFI) | yes (natively) | yes/yes/A | no, special install | 1753 | 49
