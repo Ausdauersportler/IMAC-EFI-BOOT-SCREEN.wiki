@@ -143,7 +143,9 @@ The DevicePath of this GPU looks unusual `PciRoot(0x0)/Pci(0x1,0x0)/Pci(0x0,0x0)
 
 You will also need two more entries `applbkl=3` and `agdpmod=pikera` to the boot-args of OpenCore in the config.plist. The former will enable the brightness control keys and after a system sleep also brightness control while the latter is key to avoid macOS shutting down the internal LCD on the login screen. This `agdpmod=pikera` is needed for all RDNA1.0 AMD dGPU when used in Macs and Hacks. So no exception here.
 
-## Further potential enhancements to the OBJ_INFO and LCD_INFO data table
+## Further potential enhancements data tables
+
+### OBJ_INFO data table
 
 Before using the simple mode described above we also added in one big operation more modifications to the table changing the size by adding more structures.
 
@@ -179,22 +181,24 @@ FF010494000204050003040200230602
 0000FF14060F000000FF
 ```
 
-finally we thought we would have to add the PWM frequency of 13.000 Hz used by the iMac in an another data table named LCD_INFO. The process to fetch, alter and reinsert is always the same and needs ATOMTableResize to fix the checksum after each change.
+### LCD_INFO data table
 
-The PWM frequency would be located at absolute position 36d, and coded to `C832` = `0x32C8` = `13000d` Hz - the [number](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L622) has to be used in Hertz.
+Finally we thought we would have to add the PWM frequency of 13.000 Hz used by the iMac into an another data table named LCD_INFO. The process to fetch, alter and reinsert is always the same and needs ATOMTableResize to fix the checksum after each change.
 
-The absolute position of 36d depends on table analysis, again. The table header is always 4 bytes encoding length and revision numbers. It is followed by an structure containing another struct atom_dtd_format of 28 bytes size and atom_common_table_header of four bytes size, makes 4+28+4 = 36 (all decimal).
+The PWM frequency would be located at absolute position 32d, and coded to `C832` = `0x32C8` = `13000d` Hz - the [number](https://github.com/torvalds/linux/blame/master/drivers/gpu/drm/amd/include/atomfirmware.h#L622) has to be used in Hertz.
 
-4 Byte  LCD_INFO HEADER
-28 Byte struct  atom_dtd_format
-4 Byte  struct  atom_common_table_header
+The absolute position of 32d depends on table analysis, again. The `struct atom_common_table_header ` is always 4 bytes encoding length and revision numbers. It is followed by another `struct atom_dtd_format` of 28 bytes, this makes (decimal) 4+28 = 32. 
 
--> 2 Byte uint16_t backlight_pwm at position 36d
-
+```
+4 Byte     struct  atom_common_table_header
+28 Byte    struct  atom_dtd_format
+-> 2 Byte  uint16_t backlight_pwm at position 32d
+```
+The first entry following is the two byte `uint16_t backlight_pwm` which has be set to `C832`
 ```
 5C00 0201 0000 0000 0000 0000 0000 0000
 0000 0000 0000 0000 0000 0000 0600 0000
-0000 C832 0000 3421 0000 B80B 0000 0000
+C832 0000 0000 3421 0000 B80B 0000 0000
 7D00 0001 0000 0000 00FF FF00 0000 0000
 0000 0000 0000 0000 0000 0000 0000 0000
 0000 0000 0000 0000 0000 0000
@@ -203,4 +207,9 @@ The absolute position of 36d depends on table analysis, again. The table header 
 Final reminder:
 
 After making changes to your vBIOS use ATOMTableResize to included the modified tables and fix the checksum. Thereafter you can get the first 64k using Hex Fiend, again. Do not just alter the vBIOS using the editor. Your iMac will ignore the injected vBIOS!
+
+
+Note: 
+
+One can also insert or alter command tables. Did this to enable backlight control in the S7100X by fetching the `LVTMAOutputControl` table from the similar W7170M vBIOS (knowing this card will provide backlight control on macOS level in iMacs) and pasting it into the S7100X vBIOS after doing a lot of Linux Header File reviews. This method will likely only work within a card family, although I have seen completely identical command tables across different AMD chip families (GCN3, GCN4).
 
