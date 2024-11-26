@@ -1,16 +1,23 @@
-There are now two ways known to get an EFI picker working. The first method named EG2 are limited to graphics cards used in Apple systems because it reuses only drivers on macOS level but also three different EFI programs found within the Apple firmware, one is called EG2 driver. One can get those firmware parts from firmware updates included in macOS updates or by dumping the firmware from the fitting more recent Mac systems. Basically we transform these three EFI programs into BIOS code and replace the standard PC GOP part. 
+There are now two ways known to get an EFI picker working. 
 
-The second method used the OpenCore EnableGop driver (and I called this method EG).
+#### EG2
 
-Some Apple systems use different AMD GPU versions (like the MacPro6,1 uses AMD Tahiti), but there are no Tahiti based AMD MXM modules available (AFAIK).
+The first method named EG2 is limited to graphics cards used in Apple systems because it reuses three drivers found within the Apple firmware of those Apple systems, one part is called EG2 driver. EG2 is basically a pre UEFI 2.0 implementation of GOP. It talks like GOP, it walks like GOP, it....
+You can get those parts from firmware updates included in macOS updates or by dumping the firmware from the fitting more recent Mac systems. Basically we compress/transform these three EFI programs into BIOS code and replace the UEFI GOP driver found on most modern AMD vBIOS. One can also flash those EFI parts directly into the target iMac firmware.
 
-The usable address space for all AMD vBIOS modifications is limited to the first 128k when to be used in the iMacs listed above (the same rule applies to AMD PCI cards used in MacPro systems) - regardless which BIOS chip size the particular MXM GPU offers. Unfortunately the three parts mentioned above need more space than the GOP driver found in most modern AMD vBIOS versions. So we were not able to simply replace the GOP with the EFI parts. We had to cut out unused parts from the vBIOS, which is the VGA driver. 
+#### EnableGop aka EG
 
-So we sacrificed Windows accerelated mode (legacy Windows installation) in order to get an EFI boot picker for macOS only systems using the EG2 method. You can still use windows in VESA mode for most applications using this vBIOS versions including the tools listed below. This method has been developed to come around the more complicated firmware modification within the target system.
+The second method used the OpenCore EnableGop driver (and I called this method EG). It used the UEFI GOP driver and has to be added to the existing vBIOS. EnableGop vBIOS versions support using Windows 10/11 without any known limitation.
+
+#### The 128k space problem
+
+The usable address space for all AMD vBIOS modifications is limited to the first 128k when to be used in the iMacs listed above (the same rule applies to AMD PCI cards used in MacPro systems) - regardless which BIOS chip size the particular MXM GPU offers. Unfortunately the three parts mentioned above in the EG2 method need more space than the single GOP driver found in most modern AMD vBIOS versions. So we were not able to simply replace the GOP with the EFI parts. We had to cut out unused parts from the vBIOS, which is the VGA driver. 
+
+Doing this you sacrifice the accelerated mode in legacy Windows installations. You can still use windows in VESA mode for most applications using these vBIOS versions including the tools listed below. This method has been developed to come around the more complicated firmware modification.
 
 The EG method needs additional space within the first 128k, too. The EnableGop driver is too big to fit into together with still existing legacy and GOP BIOS drivers. But using the same VGA cutting technique we get here a vBIOS with EFI picker and Windows UEFI (aka GOP) support. 
 
-### iMac12,1 and iMac12,2 problems
+### iMac12,1 and iMac12,2 limits
 
 #### All GCN1-3 cards incompatible
 
@@ -20,7 +27,7 @@ Saturn and Tonga cards are of type MXM-B and will fit physically only in the big
 
 Only the MXM-A Venus cards are a fit for the iMac12,1 21.5" model, showing the same problems listed below.
 
-We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. Currently no real fixes have been found. In comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we are currently unable to spot the differences in hardware architecture or firmware programming responsible for this weird behavior. 
+We observed NVRAM corruption on each restart (needing a single or double to triple NVRAM reset on each boot), the inability to wake from system sleep. No real fixes have been found. In comparison to the older iMac11,1 and iMac11,3 systems, where those cards work without any such problem, we were unable to spot the differences in hardware architecture or firmware programming responsible for this weird behavior. 
 
 You can have short periods in time with any of those problems, either a new PRAM reset or just by accident system crashes on boot, again. It can be a race condition on sleep and power down which confuses the system. 
 
@@ -28,9 +35,13 @@ You can have short periods in time with any of those problems, either a new PRAM
 
 Ellesmere Ver 1.0 cards WX7100 and RX480 do not post in the iMac12,2 at all. While we found a hardware mod for the Baffin WX4150 to resolve this no post issue, currently no other workaround has been found for the Ver 1.0 cards. Only Ellesmere the Ver 1.1 WX7100 works perfectly in iMac12,2 systems.
 
+#### RX6600M incompatible
+
+This card behaves in the same way as the cards in the former section. While working perfectly in the iMac11,3 the same card will not even boot after being installed in the iMac12,2.
+
 ### LCD backlight and connector settings (solved)
 
-But there were more limitations with the EFI and EG2 BIOS versions based on the stock modules we fetched from the iMac/Macbook firmware. Some versions offer only an invisible boot picker (on the main internal LCD, but the backlight will not be switched on), some a visible one only on an external display connected via display port and a few on the internal main LCD. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler like IDA64. 
+But there were more limitations with the EG2 BIOS versions based on the stock modules we fetched from the iMac/Macbook firmware. Some versions offer only an invisible boot picker (on the main internal LCD, but the backlight will not be switched on), some a visible one only on an external display connected via display port and a few on the internal main LCD. To address this problem one would have to dig deeper in the EFI code gathered from the Mac firmware using a disassembler like IDA64. 
 
 The Venus based cards M5100, M6000, and W5170M showed the EFI boot picker on an external display, only. You needed to press alt/option on boot to force the EFI boot picker on the external screen, otherwise normal booting went on and when OpenCore has been installed the external display showed the OC boot picker (if enabled in the OpenCore config.plist). 
 
@@ -48,7 +59,9 @@ The Baffin and Ellesmere based cards W4130, W4150, W4170, RX480, and WX7100 enab
 
 Finally all these problems have been solved by [https://github.com/franetic](franetic) as described on this [page](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/EnableBacklight) for all EG2 based vBIOS versions, except Tonga and Saturn still needing the PCB described above.
 
-### Windows 10 UEFI support
+The RX6600M is the black sheep here. It does not enable the backlight on EFI or OC picker although both selectors are working properly, but have to be used blindly. Not even the backlight PCB or a hardwire mod solves this problem. You can use a [PWM box](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-103#post-27675916) to change brightness on the macOS and Windows level. Likely some MXM pins 23, 25, and 27 need to be [connected](https://www.bilibili.com/video/BV1Ec411d7z6).
+
+### Windows 10 UEFI support for the EG2 method
 
 Thanks to @Nick[D]vB, who pointed out how to get Windows working with EG2 vBIOS, I can describe the short solution here available for UEFI Windows installations:
 
@@ -81,8 +94,3 @@ After the initial AMD driver installation any EG2 vBIOS will come up with the er
 Unfortunately no RX480_EG2 version let the AMD tools install the Windows 10 drivers. The subsystem IDs had to be modified within the legacy part to make the EFI picker working. Deleting the subsystem IDs from the EG2 driver made the EFI picker working, but now Windows comes up with the famous error 43. Experts may be able to install the correct driver manually by editing the corresponding INF files. Post on MR if you have success. 
 
 WX7100 support is not clear - have not tested it
-
-### Windows legacy support (DVD installation from EFI boot screen)
-
-Have not tested any legacy installation myself. The limitations mentioned in the previous section will apply to legacy support, too. To enable this feature you have to patch the Apple BootCamp software to allow Windows 10 installation on an old iMac or you use OCLP and the iMacPro1,1 SMBIOS and use BootCamp from an OpenCore booted macOS. This is purely speculation. Never did this before.
-
