@@ -1,0 +1,70 @@
+# M6000 2GB support (AMD Radeon R9 M370X 2GB)
+
+| Type         | ident          | BIOS version	| device-id | working |
+|--------------|----------------|---------------|-----------|---------|
+| Blue AMD PCB | 109-C42251-00B	| M6000	        | 6825      | yes     |
+
+This GPU will be identified by the macOS as AMD FirePro M6000 and by MetalBench and GeekBench5 as AMD Radeon R9 M370X. The current vBIOS supports Hynix video memory.
+
+Warning:
+This card is easy to install but [complex to manage](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30564216) during the initial software installation.
+
+You need to install OpenCore in advance and add the changes posted before booting into macOS.
+
+The card will not boot into macOS without the adjusted CAIL values in the config.plist.
+
+Test:
+- iMac10,1- iMac11,1 - iMac11,3 sleep and wake fully functional with OCLP 0.3.2 and later
+- iMac12,2: sleep/wake broken - black screen on cold boot needs PRAM reset each time
+- iMac12,1: sleep/wake broken - black screen on cold boot needs PRAM reset each time
+
+After installing the card it will not simply boot directly into any macOS version (WindowServer crash) unless you install and use OpenCore and apply the settings described below (I will try to get the changes added to OCLP, later).
+
+So you need to [install OpenCore](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30564216) onto your boot disk before booting in your current installation in normal multi user mode.
+
+In case you have a working system before changing the card just run OLCP, select the proper MXM GPU type to AMD (GCN) and build and install OpenCore to your system and reboot. Otherwise use another Mac to create the OC settings or create a OpenCore BootCD.
+
+The settings needed are equivalent with adding radpg=15 -wegtree apdpmod=pikera to the boot-args in the config.plist of OpenCore.
+
+This GPU type has been used in 2015 15" MacBookPro models. The card is of type MXM-B and will not fit into 21.5 inch models.
+
+Tested systems:
+- iMac12,2: sleep/wake broken
+- iMac12,1: sleep/wake broken
+- iMac11,1: no problems
+- iMac11,3: no problems
+- iMac10,1: no problems
+
+Memory support:
+The vBIOS supports Hynix memory.
+
+Known issues:
+- external display sync is difficult on all systems and needs the main LCD or the system to go to display sleep once after connecting the external display (press CRTL+SHIFT+EJECT to force display sleep once).
+
+Known features:
+- Airplay is working until Catalina as with any other AMD metal card on iMac11,x and iMac12,2 (without using QuickSync)
+- high metal scores
+- boot screen with OpenCore (GOP) or EFI (EnableGop)
+- brightness control working
+- GPU power management working
+- needs macOS 10.8.3 or better (HD7000 support)
+- still full Monterey support (no root patching needed unlike Kepler)
+- TPD 43W
+
+Heat Sink mods:
+- card needs small heat sink modification (sheet attached picture) on iMac11,x MXM-B sinks (used with HD 4850 and HD 5850)
+- card needs copper plate (0.8 mm) or another heat sink mod on top (purple) to avoid bending of the card after fixing screws
+
+Performance:
+- GeekBench Metal and OpenCL: > 10.000
+- Valley: 24 FPS, 1010 Score
+- MetalBench: 30 MRays/s
+
+News:
+- OCLP 0.3.2 and later support this card. So you can update OC using OCLP in future. Nevertheless the boot strap process is [complex](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30564216) since you cannot boot the normal macOS unless OC has been installed in advance!
+
+Credits:
+- Thanks to [USER=959462]@internetzel[/USER] for his dedication and time helping to get this GOP vBIOS working!
+
+Download:
+- please check out this [site](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/aa6c2ff7d71d318d2906281befd202a0306714b6/GOP/M6000-GOP.rom) on GitHub!
