@@ -34,6 +34,7 @@
 * [HP WX4170 modifications](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/A-mod-for-the-EEPROM%E2%80%90less-AMD-WX4170-cards%E2%80%8B)
 * [W5170M modifications](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/W5170M-modifications)
 * [Black Screen on High Sierra with GCN4 cards](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GCN4)
+* [AMD Venus family M4000, M5100, W5170M, M6000](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/AMD-FirePro-M6000-MXM)
 
 ## Open Projects
 * [Projects](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Projects) 
