@@ -1,38 +1,40 @@
-# M4000 M5100 W5170 M6000 2GB support (AMD Radeon R9 M370X 2GB)
+# M4000 M5100 W5170 M6000 support (AMD Radeon R9 M370X 2GB)
 
-## M6000 (eDP, only)
+The GPU chip has a marketing name Venus and has been used on at least all these listed cards below. The M4000 offers 1GB VRAM, there is a single M5100 model used by HP with 4 GB VRAM, all other models offer 2 GB. The performance depends on clock speed and differs barely. 
+
+### M6000 (eDP, only)
 
 | Type         | ident          | BIOS version	| device-id | working |
 |--------------|----------------|---------------|-----------|---------|
 | Blue AMD PCB | 109-C42251-00B	| M6000	        | 6825      | yes     |
 
-### Performance:
+#### Performance:
 - GeekBench Metal and OpenCL: > 10.000
 - Valley: 24 FPS, 1010 Score
 - MetalBench: 30 MRays/s
 - TPD 43W
 
-### Heat Sink mods:
+#### Heat Sink mods:
 - card needs small heat sink modification (sheet attached picture) on iMac11,x MXM-B sinks (used with HD 4850 and HD 5850)
 - card needs copper plate (0.8 mm) or another heat sink mod on top (purple) to avoid bending of the card after fixing screws
 
-This GPU will be identified by the macOS as AMD FirePro M6000 and by MetalBench and GeekBench5 as AMD Radeon R9 M370X. The current vBIOS supports Hynix video memory. The card is of type MXM-B and will not fit into 21.5 inch models.
+This GPU will be identified by the macOS as AMD FirePro M6000 and by MetalBench and GeekBench5 as AMD Radeon R9 M370X. The current vBIOS supports Hynix video memory. The card is of type MXM-B and will not fit into well 21.5 inch models, although power draw is low.
 
-## M4000 (eDP and LVDS)
+### M4000 (eDP and LVDS)
 
 | Type         | ident          | BIOS version	| device-id | working |
 |--------------|----------------|---------------|-----------|---------|
 | Blue AMD PCB | 109-C42251-00A	| M4000	        | 682D      | yes     |
 
-### LVDS support
+#### LVDS support
 
 - iMac10,1 21.5: LVDS version tested
-- iMac9,1 24: LVDS version, status unknown
+- iMac9,1 24: LVDS version, tested
 
-### Memory support:
+#### Memory support:
 Hynix
 
-### Performance:
+#### Performance:
 - GeekBench Metal and OpenCL: > 10.000
 - Valley: 19.4 FPS, 811 Score
 - MetalBench: 19 MRays/s
@@ -42,7 +44,7 @@ Hynix
 
 The M4000 card is of type MXM-A and will also fit into 21.5 inch models.
 
-## M5100 and W5170 (eDP and LVDS)
+### M5100 and W5170 (eDP and LVDS)
 
 | Type          | ident            | BIOS version    | device-id | working |
 |---------------|------------------|-----------------|-----------|---------|
@@ -51,7 +53,12 @@ The M4000 card is of type MXM-A and will also fit into 21.5 inch models.
 | Red Dell PCB  | 109-C42241-01_02 | M5100	     | 6821      | yes     |
 | Blue AMD PCB  | 109-C42341-00C_02| M5100	     | 6821      | unknown |
 
-*** Performance:
+#### LVDS support
+
+- iMac10,1 21.5: LVDS version tested
+- iMac9,1 24: LVDS version, tested
+
+#### Performance:
 - GeekBench Metal and OpenCL: > 10.000
 - Valley DELL: 23.46 FPS, 981 Score
 - MetalBench: 31 MRays/s
@@ -59,8 +66,13 @@ The M4000 card is of type MXM-A and will also fit into 21.5 inch models.
 - MemoryClock: 150 MHz idle - 1125 MHz max
 - PowerDraw: 5W idle - 35W max
 
-*** Memory support:
+#### Memory support:
 1. Elpida/Samsung, 2. Hynix BFR and 3. Hynix AFR memory.
+All cards listed in this section are of type MXM-A and will also fit into 21.5 inch models.
+
+#### Soldering mods:
+
+From the W5170M PCB you need to [remove](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/W5170M-modifications) two resistors to let it run in most iMacs.
 
 ***
 
@@ -106,7 +118,4 @@ News:
 - OCLP 0.3.2 and later support this card. So you can update OC using OCLP in future. Nevertheless the boot strap process is [complex](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-30564216) since you cannot boot the normal macOS unless OC has been installed in advance!
 
 Credits:
-- Thanks to [USER=959462]@internetzel[/USER] for his dedication and time helping to get this GOP vBIOS working!
-
-Download:
-- please check out this [site](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/blob/aa6c2ff7d71d318d2906281befd202a0306714b6/GOP/M6000-GOP.rom) on GitHub!
+- Thanks to [internetzel](https://github.com/internetzel) and [franetic](https://github.com/franetic) for their dedication and time helping to get this GOP vBIOS working!
