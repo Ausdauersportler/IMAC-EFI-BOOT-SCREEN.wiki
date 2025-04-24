@@ -215,8 +215,12 @@ RDNA 1: |   |   |   |   |   |  
 RX5700XT | yes (OpenCore) |   | no/yes/A | 3 pipe |   |  
 Navi 14: |   |   |   |   |   |  
 RX5500XT | yes (OpenCore / EFI) | yes (OpenCore / HW) | no/yes/B | absolutely! 3 pipe | 2729 | 233
+Navi 23: |   |   |   |   |   | 
+RX6600M | yes (OpenCore / EFI) | yes (via HW PWM) | no/yes/B | absolutely! 3 pipe | | 478
 
 This RX5500XT is the ultimative GPU to be used in iMac12,2 systems. It offers support for at least two external displays and highest performance ever measured here.
+
+The RX6600M behaves like a GCN4 VER 1.0 card and does not boot installed in iMac12,2. Successfully tested in iMac11,3. Although EFI picker technically works (to be used blindly) the screen remains black until macOS boots completely. Metal performance twice as good as RX5500XT.
 
 Valley results were really similar regardless which resolution and quality I picked ( 2560x1440, normal 2455, ultra 2066 ) and (1920x1080 normal 2729, high 2371, ultra 2396). This is surely different from all other cards we ever had tested.
 
