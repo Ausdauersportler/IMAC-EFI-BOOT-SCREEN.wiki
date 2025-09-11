@@ -35,6 +35,7 @@
 * [W5170M modifications](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/W5170M-modifications)
 * [Black Screen on High Sierra with GCN4 cards](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GCN4)
 * [AMD Venus family M4000, M5100, W5170M, M6000](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/AMD-Venus-GPU-MXM)
+* [RX5500XT and RX6000M notes](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/RX5500XT-and-RX6600M-hardware-notes)
 
 ## Open Projects
 * [Projects](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Projects) 
