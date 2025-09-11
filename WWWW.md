@@ -20,6 +20,10 @@ There are bigger MXM-B cards running stablely only in the 27" models. These card
 
 Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - the W6170M and M6100 and M61000 needs a small 7mm x7mm heat sink mod with a Dremel. The RX 5500 XT needs a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
 
+#### Q: Which iMac models can be upgraded?
+
+Only iMacs with MXM3 slot can be upgraded, these are models manufactured from earls 2009 until mid 2011. Check next question and the table to find all supported Apple models. 
+
 #### Q: Which card can be installed in my iMac model and will work properly?
 
 You will find for every graphics card family a more detailed support table below.
@@ -37,7 +41,17 @@ AMD RDNA | no | no | yes | yes | no | yes | no | yes
 * GOP: OpenCore for emulated boot picker (press ESC on boot, not alt/option), Windows UEFI support
 * AMD EG2: EFI Boot screen support with [iMac EG2 firmware modification](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/post-31668342), limited Windows UEFI [support](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/Limitations#windows-10-uefi-support)
 * AMD EG: EFI Boot screen using the EnableGop driver enhancing GOP, Windows EFI/UEFI supporNVIDIA (EFI): EFI boot screen support, press alt/option on boot, Windows EFI/UEFI support, only eDP
-* GOP: OpenCore for emulated boot picker (press ESC on bootQ: Which iMac models can be upgraded?
+
+#### Q: GOP, EG, EG2, EFI - a lot of new acronyms, what is the best vBIOS version to be flashed and used?
+
+We spent years on reverse engineering the solutions and I did not want to bury the way we went under the latest development EnableGop aka EG which most users would finally be using!
+
+GOP is an UEFI2.0 driver found in any properly flashed post 2012 graphics cards. Our iMacs uses EFI 1.1 drivers to provide the well known Apple EFI boot screen. The GOP driver - on the other hand - will provide an different and emulated boot picker (press ESC on boot, not alt/option) when using OpenCore boot loader and it provides Windows 10/11 UEFI driver support. It was the first general working AMD solution and the GOP versions are left only for historical reasons and because they were the base to generate the EG versions.
+
+Since Apple owners are used to the EFI boot picker we developed drivers to support the EFI picker. All published NVIDIA vBIOS have an EFI driver included, for AMD we have two different developments named EG2 (based on Apple EFI firmware) and EG (EnableGop). We recommend using the EnableGop aka EG version.This way you can double boot using UEFI Windows installations and macOS. 
+
+The EG2 or EFI1.1 versions provide excellent macOS support but you need to install [legacy bootcamp Windows](https://github.com/nikey22/imac-win10-legacy-install).
+
 
 #### Q: Is there is a single optimal card?
 
@@ -70,12 +84,6 @@ Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Expr
 Yes, there are! But there is a most compatible receiver, the iMac11,3 27, which can run literally every card tested, listed, or mentioned on the thread (iMac11,1 is compatibly in the same way). For all other iMacs you have to read and work through this entire page.
 
 Read through this information carefully in order to choose the best card for your needs.
-
-#### Q: What does GOP and EFI mean at all?
-
-GOP is an UEFI2.0 driver found in any properly flashed post 2012 graphics cards. Our iMacs uses EFI 1.1 drivers to provide the well known Apple EFI boot screen. The GOP driver - on the other hand - will provide an emulated boot picker (press ESC on boot, not alt/option) when using OpenCore boot loader and it provides Windows 10/11 UEFI driver support.
-
-Since Apple owners are used to the EFI boot picker we developed drivers to support the EFI picker. All NVIDIA vBIOS have an EFI driver included, for AMD we have two different developments named EG2 and EG. We recommend using the EG version.
 
 #### Q: What is the difference between AMD and NVIDIA cards?
 
