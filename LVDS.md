@@ -198,9 +198,12 @@ The `00->02` is the RGB888 bit and the `1C->3F` is the ucLVDS_Misc
 
 One could create LVDS versions for the HP W5170M or M6000 replacing the `Object_Info` module and the `LVDS_Info` module with these new ones from the newly build the LVDS M5100 or M4000 versions (LVDS folder). 
 
-### final known issue - EFI picker on iMac9,1
+### EFI picker on iMac9,1
 
 After some EDK exploration I managed to compile a modified version of the EnableGop driver working only on iMac9,1 models. Finally we have EFI Boot screen support for all Apple MXM3 iMacs. In any case these Venus cards need OpenCore to boot even supported versions of macOS due to the CAIL issue.
+
+
+### iMac9,1 hardware problem with W5170M
 
 The W5170M causes SMBUS conflicts in the iMac9,1 - you need to desolder the two little resistors as shown in this picture:
 
