@@ -5,10 +5,21 @@ Tools to analyze:
 - atomdis (prints out data and command tables)
 - ATOMTableResize (allow to change complete modules and recalculates the CRC32 checksum)
 
+### adding eDP or LVDS support to the vBIOS 
 
-So very first step will be adjusting the output connector table (OBJ_INFO module) within the legacy BIOS part. This is in general necessary because the PC cards have been used in Laptops with different hardware and different video ports. We need at least one connector of type eDP with correct parameters, and another of type DP to drive the external (miniDP) connected monitor. Only in a single case the BIOS came already correctly configured.
+So very first step will be adjusting the output connector table (OBJ_INFO module) within the legacy BIOS part. This is in general necessary because the PC cards have been used in Laptops with different hardware and different video ports. We need at least one connector of type eDP with correct parameters, and another of type DP to drive the external (miniDP) connected monitor. Only in a single case the PC vBIOS came already correctly configured.
 
-More details to follow ...
+The hard work describing the manual modification needed has been described for [eDP and Navi](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/ObjectInfoNavi) and [LVDS](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/LVDS) systems. You can walk this path in case you do not have already found a working card of the same chip family with proper iMac eDP and DP support. 
+
+### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
+
+This Java tool offers a GUI to extract and replace modules completely from the BIOS. While replacing it recalculates all absolute new addresses within the data and command tables and fixes the CRC checksum of the legacy part. 
+
+You can mix and match modules found within the legacy BIOS of a common AMD GPU family (e.g. Venus) using this software. So if you already have adjusted the OBJ_INFO module responsible for connector settings to drive the iMac internal display you can pull this module out of a working BIOS and transplant it into a currently non working vBIOS of the same family. In fact I used the OBJ_INFO module found in the W5170M BIOS from a blue AMD card later for all other cards to enable the backlight on internal display on iMacs (here a green HP W5170M, a red Dell M5100 and finally a blue MXM-B M6000). This is the most easy way to get this most important part done.
+
+The same applies to adjustment for VRAM support. As you may have noticed there are mostly three suppliers of VRAM, Samsung, Hynix and Micron/Elpida. Not all BIOS versions support all memory types from the start. If you want to add support for a new card of the same family with different VRAM chips just pull the VRAM_INFO module out of the BIOS coming with that new card and replace it in the already working iMac BIOS. It is that easy! 
+
+After replacing modules always save the file either by pressing `save` or `save and fix everything`. This way the address tables are rebuild and the checksum will be updated.
 
 ### Structure of the full BIOS
 
@@ -233,17 +244,6 @@ data_table  0000a71c  #16  (Object_Info/Object_Header):
   Total data structure size:  0010
 ```
 
+### about the S7100X MXM card and missing backlight control
 
-### use ATOMTableResize to replace modules and recalculate the CRC32 checksum of the legacy part
-
-This Java tool offers a GUI to extract and replace modules completely from the BIOS. While replacing it recalculates all absolute new addresses within the data and command tables and fixes the CRC checksum of the legacy part. 
-
-You can mix and match modules found within the legacy BIOS of a common AMD GPU family (e.g. Venus) using this software. So if you already have adjusted the OBJ_INFO module responsible for connector settings to drive the iMac internal display you can pull this module out of a working BIOS and transplant it into a currently non working vBIOS of the same family. In fact I used the OBJ_INFO module found in the W5170M BIOS from a blue AMD card later for all other cards to enable the backlight on internal display on iMacs (here a green HP W5170M, a red Dell M5100 and finally a blue MXM-B M6000). This is the most easy way to get this most important part done.
-
-The same applies to adjustment for VRAM support. As you may have noticed there are mostly three suppliers of VRAM, Samsung, Hynix and Micron/Elpida. Not all BIOS versions support all memory types from the start. If you want to add support for a new card of the same family with different VRAM chips just pull the VRAM_INFO module out of the BIOS coming with that new card and replace it in the already working iMac BIOS. It is that easy! 
-
-After replacing modules always save the file either by pressing `save` or `save and fix everything`. This way the address tables are rebuild and the checksum will be updated.
-
-### use Hex Fiend to manually edit the OBJ_INFO module to adjust the connector settings 
-
-If you cannot find a proper working OBJ_INFO module you have to adjust it manually within the hex editor. This is the [dark art](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/ObjectInfoNavi) ....
+This card has been used in HP servers without any display connection and the vBIOS was therefore lacking support to enable and control the backlight of an internal display. The Linux AMD header files revealed which modules would be responsible for this functionality. I came up with the LVTMAOutputControl command table and simply pulled it from the relative model W7170M vBIOS and pasted it into the S7100X vBIOS and it worked. Unfortunately back in these days I did a manual table insertion recalculating all addresses for all tables moved back, manually. Even using a calculator it cost some hairs and nerves. Later I detected the ATOMTableResize tool is also able to insert command tables.
