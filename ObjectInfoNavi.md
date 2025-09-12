@@ -121,7 +121,7 @@ This was in addition to the usDeviceSupport value adjustment all we needed to ch
 
 ## Injecting the vBIOS using OpenCore
 
-So the process in general would be quite easy: You prepare five simple modified OBJ_INFO data tables using ATOMTableResize to fetch the original table from the BIOS, using Hex Fiend to do this simple modification and change on by one the both device_tag and display_objid. These modified tables will be imported back into the original BIOS creating five versions. It is **important** to use the tool ATOMTableResize because it will fix the checksum of the legacy BIOS header. **A wrong checksum makes macOS ignoring the injected BIOS!**
+So the process in general would be quite easy: You prepare five simple modified OBJ_INFO data tables - you try to convert each entry one by one from DP into eDP - using ATOMTableResize to fetch the original table from the BIOS, using Hex Fiend to do this simple modification and change one by one both device_tag and display_objid. These modified tables will be imported back into the original BIOS creating five versions. It is **important** to use the tool ATOMTableResize because it will fix the checksum of the legacy BIOS header. **A wrong checksum makes macOS ignoring the injected BIOS!**
 
 Unfortunately the RX5500XT in particular does not run when flashed with a modified BIOS. So the only workaround would be to inject the first 64K bytes of the five versions via OpenCore DeviceProperties of the GPU into the macOS. 
 
