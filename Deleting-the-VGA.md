@@ -298,11 +298,13 @@ Data Tables:
   0021:   -                          (PowerSourceInfo)
 ```
 
-Note: atomdis does not show all data tables. At least the W7170 and S7100X vBIOS version had a data table 0x22 - it's address has to be adjusted, too. A simple check of complete success will be finishing the next and final step. If ATOMTableResize refuses to load the modified vBIOS file you likely missed this hidden table.
+### important note 
+
+atomdis does not show all data tables. At least the W7170 and S7100X vBIOS version had a data table 0x22 - it's address has to be adjusted, too. A simple check of complete success will be finishing the next and final step. If ATOMTableResize refuses to load the modified vBIOS file you likely missed this hidden table.
 
 Final step, most important one: 
 
-Since we changed the legacy part the checksum will be wrong. Luckily the Java tool ATOMTableResize will load the result of our work and by pressing `fix and save everything` button we will get a newly calculated checksum. If ATOMTableResize refuses to load the modified vBIOS there is still a address to fix.
+Since we changed the legacy part the checksum will be wrong. Luckily the Java tool ATOMTableResize will load the result of our work and by pressing `fix and save everything` button we will get a newly calculated checksum. If ATOMTableResize refuses to load the modified vBIOS there is still an address to fix.
 
 Of course one can use every other known tool to calculate AMD video BIOS checksums and fix it manually using Hex Fiend. The checksum is saved at absolute address 0x21.
 
