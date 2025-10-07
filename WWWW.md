@@ -46,9 +46,11 @@ AMD RDNA | no | no | yes | yes | no | yes | no | yes
 
 We spent years on reverse engineering the solutions and I did not want to bury the way we went under the latest development EnableGop aka EG which most users would finally be using!
 
-GOP is an UEFI2.0 driver found in any properly flashed post 2012 graphics cards. Our iMacs uses EFI 1.1 drivers to provide the well known Apple EFI boot screen. The GOP driver - on the other hand - will provide an different and emulated boot picker (press ESC on boot, not alt/option) when using OpenCore boot loader and it provides Windows 10/11 UEFI driver support. It was the first general working AMD solution and the GOP versions are left only for historical reasons and because they were the base to generate the EG versions.
+GOP is an UEFI2.0 driver found in any properly flashed post 2012 graphics cards. Our iMacs use EFI 1.1 drivers to provide the well known Apple EFI boot screen. The GOP driver - on the other hand - will provide an different and emulated boot picker (press ESC on boot, not alt/option) when using OpenCore boot loader and it provides Windows 10/11 UEFI driver support. It was the first general working AMD solution and the GOP versions are left only for historical reasons and because they were the base to generate the EG versions.
 
-Since Apple owners are used to the EFI boot picker we developed drivers to support the EFI picker. All published NVIDIA vBIOS have an EFI driver included, for AMD we have two different developments named EG2 (based on Apple EFI firmware) and EG (EnableGop). We recommend using the EnableGop aka EG version.This way you can double boot using UEFI Windows installations and macOS. 
+Since Apple owners are used to the EFI boot picker we developed drivers to support the EFI picker. All published NVIDIA vBIOS have an EFI driver included, for AMD we have two different developments named EG2 (based on Apple EFI firmware) and EG (EnableGop, included into recent OpenCore packages). We recommend to use the EnableGop aka EG version. This way you can double boot using UEFI Windows installations and macOS and by editing the OpenCore configuration even Linux distributions. To clarify, pressing the option key on boot shows the well know EFI picker, from there you boot into OpenCore, which now makes all other OS versions bootable.
+
+The GOP versions published here differ from the original in one regard, only. We modified a single module of the BIOS called ObjInfo to enable eDP or LVDS support for Apple iMac models. PC laptops owners with internal eDP display can try those versions. 
 
 The EG2 or EFI1.1 versions provide excellent macOS support but you need to install [legacy bootcamp Windows](https://github.com/nikey22/imac-win10-legacy-install).
 
