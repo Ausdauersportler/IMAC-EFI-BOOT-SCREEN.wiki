@@ -118,10 +118,10 @@ Cards can have different VRAM, please download the version matching your card.
 Card | Boot Screen | Brightness Control | 21.5/24/MXM | Heat Sink Mod | OGL | MET
 -- | -- | -- | -- | -- | -- | --
 Venus family: |   |   |   |   |   |  
-AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
+AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes)  | 809 | 19
 AMD M6000 | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1010 | 30
-AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
-AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 30
+AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 983 | 31
+AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 932 | 30
 AMD M6100 | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1300 | 45
 AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | 24 iMac9,1 only | 1500 | 45
 
@@ -153,14 +153,14 @@ All EG and [EG2](https://forums.macrumors.com/threads/2011-imac-graphics-card-up
 Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
 -- | -- | -- | -- | -- | -- | --
 Venus family: |   |   |   |   |   |  
-AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 809 | 19
+AMD M4000 | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 809 | 19
 AMD M6000 | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1010 | 30
-AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 983 | 31
-AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 932 | 31
+AMD M5100 | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 983 | 31
+AMD W5170M | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 932 | 31
 Saturn family: |   |   |   |   |   |  
 AMD M6100 | yes (EFI) | yes (natively) | no/yes/B | yes, 2 pipe MXM-B | 1024 | 30
-AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install | 1805 | 57
-AMD W6150M & E8870 | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe special install |   |  
+AMD W6170M | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 1805 | 57
+AMD W6150M & E8870 | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) |   |  
 Tonga family: |   |   |   |   |   |  
 AMD W7170M | yes (EFI) | yes (natively) | no/yes/B | yes, 3 pipe |   |  
 AMD S7100X | yes (EFI) | no (hw mod needed) | no/yes/B | yes, 3 pipe | 1812 | 86
@@ -191,10 +191,10 @@ Support for: iMac10,1 27" - iMac11,1 - iMac11,2 - iMac11,3 - iMac12,1 - iMac 12,
 
 Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | MET
 -- | -- | -- | -- | -- | -- | --
-AMD WX3200* | yes (OC and EFI) | yes (natively) | yes/yes/A | no, special install | 1753 | 49
-AMD WX4130 ** | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 1805 | 53
-AMD WX4150 ** | yes (EFI) | yes (natively) | yes/yes/A | no, special install | 1805 | 62
-AMD WX4170 ** | yes (EFI) | yes (natively) | no/yes/B | no, special install | 2156 | 73
+AMD WX3200* | yes (OC and EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 1753 | 49
+AMD WX4130 ** | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 1805 | 53
+AMD WX4150 ** | yes (EFI) | yes (natively) | yes/yes/A | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 1805 | 62
+AMD WX4170 ** | yes (EFI) | yes (natively) | no/yes/B | no, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 2156 | 73
 AMD RX470 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2700 | 145
 AMD RX480 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2800 | 150
 AMD WX7100 ** | yes (EFI) | yes (natively) | no/yes/B | no, 3 pipe 2011 | 2949 | 170
@@ -222,9 +222,9 @@ Card | Boot Screen | Brightness Control | 21.5/27/MXM | Heat Sink Mod | OGL | ME
 RDNA 1: |   |   |   |   |   |  
 RX5700XT | yes (OpenCore) |   | no/yes/A | 3 pipe |   |  
 Navi 14: |   |   |   |   |   |  
-RX5500XT | yes (OpenCore / EFI) | yes (OpenCore / HW) | no/yes/B | absolutely! 3 pipe | 2729 | 233
+RX5500XT | yes (OpenCore / EFI) | yes (OpenCore / HW) | no/yes/B | absolutely! 3 pipe, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | 2729 | 233
 Navi 23: |   |   |   |   |   | 
-RX6600M | yes (OpenCore / EFI) | yes (via HW PWM) | no/yes/B | absolutely! 3 pipe | | 478
+RX6600M | yes (OpenCore / EFI) | yes (via HW PWM) | no/yes/B | absolutely! 3 pipe, [special installation](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/GPU-Installation-notes) | | 478
 
 This RX5500XT is the ultimative GPU to be used in iMac12,2 systems. It offers support for at least two external displays and highest performance ever measured here.
 
