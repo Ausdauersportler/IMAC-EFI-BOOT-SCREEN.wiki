@@ -14,11 +14,11 @@ Only cards fitting into the [MXM3](https://en.wikipedia.org/wiki/Mobile_PCI_Expr
 
 #### Q: Which MXM3 card will physically fit into my iMac?
 
-There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed, sometimes you need to ass a copper shim (15mm x 15mm x 0.5-1.0mm thick) to avoid contact/shorts of card and heat sink.
+There are smaller MXM-A cards which can be physically installed in all systems listed below. No heat sink mod needed, sometimes you need to add a copper shim (15mm x 15mm x 0.5-1.0mm thick) to avoid contact/shorts of card components other than the GPU chip itself and the copper heat sink.
 
 There are bigger MXM-B cards running stablely only in the 27" models. These cards can be installed into a 21.5" or 24" model MXM3 slot, but will be unstable due to their high [power draw](https://forums.macrumors.com/threads/2011-imac-graphics-card-upgrade.1596614/page-127?post=27861323#post-27861323), will not fit onto the smaller heat sink, will over heat the iMac after a short while or simply not boot. Check the [table](https://github.com/Ausdauersportler/IMAC-EFI-BOOT-SCREEN/wiki/WWWW/_edit#which-heat-sinks-can-i-use) below.
 
-Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model with the 6970M card to get the generated heat out of the system under load - the W6170M and M6100 and M61000 needs a small 7mm x7mm heat sink mod with a Dremel. The RX 5500 XT needs a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
+Nearly all MXM-B cards need the big three copper pipe MXM-B from the 27" mid 2011 model used originally with the 6970M card to get the generated heat out of the system under load. Additionally the W6170M and M6100 and M61000 need a small 7mm x7mm grinding heat sink mod with a Dremel. The RX5500XT and RX6600M both need a heavy modification, the RX480 and WX7100 do not need any modification when installed on the 2011 big heat sink. All other AMD do not need modifications of the sink.
 
 #### Q: Which iMac models can be upgraded?
 
