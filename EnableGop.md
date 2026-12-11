@@ -14,6 +14,9 @@ The new EnableGop.efi driver needs to be compressed in the same way as the other
 
 This rom fragment has to be included right in between legacy and GOP part. EfiRom automatically add some padding bytes to create a resulting file with a size of a multiple of 512 byte (needed for alignment). 
 
+Note: 
+You can revert the compression using [UEFIRomExtract](https://github.com/andyvand/UEFIRomExtract), the command line call is simply `UEFIRomExtract input.rom output.efi` assuming you cut the rom section in input.rom from the original fully GPU rom file. This way you can even cut out an AMD GOP driver and revert it into EFI driver.
+
 The manual process using the Hex Fiend editor would be
 
 1. Create the EnableGop-XXXX_.rom file for your particular AMD device-ID
